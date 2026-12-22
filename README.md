@@ -1,6 +1,6 @@
 # up-pilgrimage
 
-A mobile-first trip planner for Varanasi, 23–26 December 2026, with a tab for each day and one for shopping at Godowlia.
+A mobile-first trip planner for Varanasi, 23–25 December 2026, with a tab for each day and one for shopping at Godowlia.
 
 - Numbered stops on a river map, with walking routes and directions in Google Maps
 - An optional live Google map of each walk

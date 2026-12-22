@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kashi trip planner</title>
-<meta name="claude:search" content="A day-by-day Varanasi itinerary app for 23 to 26 December with tabs for each day and for Godowlia shopping. Tap numbered stops on a river map, open walking routes in Google Maps, tick places off and shift the day when running late. Red and white ghat stripes over a teal river. Also a travel planner, trip checklist, temple and ghat guide.">
+<meta name="claude:search" content="A day-by-day Varanasi itinerary app for 23 to 25 December with tabs for each day and for Godowlia shopping. Tap numbered stops on a river map, open walking routes in Google Maps, tick places off and shift the day when running late. Red and white ghat stripes over a teal river. Also a travel planner, trip checklist, temple and ghat guide.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Yatra+One&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b0d10);--ink:light-dark(#2a1215,#fbeceb);--soft:light-dark(#6d4c50,#d3b3b3);--line:light-dark(#ecd3d3,#4a2a2e);--red:#b3202f;--redt:light-dark(#a81c2b,#ff9a9d);--river:light-dark(#0e6470,#0b4650);--city:light-dark(#fbe3e1,#35171b);--gold:#ffc22e;--tint:light-dark(#fff2f0,#2a1418)}
@@ -25,11 +25,11 @@ header{background:var(--red);color:#fff;padding-top:22px;overflow:hidden}
 header h1{font-size:clamp(34px,7vw,52px)}header p{margin-top:4px;font-size:17px}
 .sky{display:block;width:100%;height:92px;margin-top:6px}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:grid;grid-template-columns:repeat(4,1fr) 1.35fr;padding-inline:max(6px,3vw)}
+nav .wrap{display:grid;grid-template-columns:repeat(3,1fr) 1.35fr;padding-inline:max(6px,3vw)}
 nav a{min-height:60px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-decoration:none;color:var(--soft);font-weight:700;font-size:15px;line-height:1.2;border-bottom:4px solid transparent}
 nav a span{font-weight:400;font-size:13px}nav a[aria-current]{color:var(--redt);border-color:var(--red)}
 </style>
-<header><div class="wrap"><h1>Kashi, 23–26 December</h1><p>Three days of temples, ghats and food, then Ayodhya.</p></div>
+<header><div class="wrap"><h1>Kashi, 23–25 December</h1><p>Two full days of temples, ghats and food, then Ayodhya.</p></div>
 <svg class="sky" viewBox="0 0 800 92" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <circle cx="610" cy="30" r="20" fill="#ffc22e"/>
 <g fill="#8d1523"><path d="M0 62V40h60v-8h40v8h70v22zM330 62V36h34V26h70v10h36v26zM640 62V34h50v-8h60v8h50v28z"/></g>
@@ -38,7 +38,7 @@ nav a span{font-weight:400;font-size:13px}nav a[aria-current]{color:var(--redt);
 <g fill="#fff"><path d="M0 62h800v6H0zM0 74h800v6H0zM0 86h800v6H0z"/></g><g fill="#d8404d"><path d="M0 68h800v6H0zM0 80h800v6H0z"/></g>
 </svg></header>
 <nav aria-label="Days"><div class="wrap" id="tabs">
-<a href="#day-1">Day 1<span>Wed 23</span></a><a href="#day-2">Day 2<span>Thu 24</span></a><a href="#day-3">Day 3<span>Fri 25</span></a><a href="#day-4">Day 4<span>Sat 26</span></a><a href="#shopping">Shopping<span>Godowlia</span></a></div></nav>
+<a href="#day-1">Day 1<span>Wed 23</span></a><a href="#day-2">Day 2<span>Thu 24</span></a><a href="#day-3">Day 3<span>Fri 25</span></a><a href="#shopping">Shopping<span>Godowlia</span></a></div></nav>
 
 <style>
 .map{background:var(--city)}.map svg{display:block;width:100%}
@@ -48,11 +48,11 @@ nav a span{font-weight:400;font-size:13px}nav a[aria-current]{color:var(--redt);
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #live summary{min-height:44px;display:flex;align-items:center;color:var(--redt);font-weight:700;cursor:pointer}#live iframe{margin-top:8px;width:100%;height:420px;border:0;border-radius:12px;background:var(--tint)}
 .late{background:var(--tint);border-radius:12px;padding:12px 14px;margin-block:8px 6px}
-.late output{min-width:92px;text-align:center;font-weight:700}.late .btn{min-width:52px;justify-content:center}
+.late output{min-width:76px;text-align:center;font-weight:700}.late .btn{min-width:48px;padding-inline:8px;justify-content:center}
 .late p{margin-top:8px}
 ol{list-style:none;margin:0;padding:0 0 40px}
-.stop{display:grid;grid-template-columns:74px minmax(0,1fr) 44px;gap:4px 12px;padding-block:16px;border-bottom:1px solid var(--line);scroll-margin-top:76px}
-.stop time{font-weight:700;font-size:18px;color:var(--redt);line-height:1.25}.stop s{display:block;font-size:14px;color:var(--soft);font-weight:400}
+.stop{display:grid;grid-template-columns:76px minmax(0,1fr) 44px;gap:4px 12px;padding-block:16px;border-bottom:1px solid var(--line);scroll-margin-top:76px}
+.stop time{font-weight:700;font-size:17px;color:var(--redt);line-height:1.4;white-space:nowrap}.stop s{display:block;font-size:14px;color:var(--soft);font-weight:400}
 .no{display:grid;place-items:center;width:26px;height:26px;margin-top:6px;border-radius:50%;background:var(--red);color:#fff;font-size:14px;font-weight:700}
 .stop p{margin-top:3px;max-width:62ch}.stop .row{margin-top:8px}
 .tag{font-size:14px;font-weight:700;background:var(--gold);color:#2a1215;border-radius:6px;padding:1px 8px}
@@ -111,25 +111,18 @@ const DAYS=[
 {n:'Gauri Kedareshwar',t:T(12,30),by:'walk',ll:[25.299604,83.0071217],id:'ChIJp8pXumYxjjkRDi_jr8Ufh-M',d:'Above the red and white steps of Kedar Ghat. Walking on you pass Harishchandra, a cremation ghat, so put cameras away.'},
 {n:'Chet Singh Ghat',t:T(13,15),by:'walk',opt:1,ll:[25.2944178,83.0072716],id:'ChIJ7cArc-8xjjkRZLGO7xpgfpw',d:'A fortress-palace rising straight from the river.'},
 {n:'Lunch near Assi',t:T(13,45),by:'walk',ll:[25.2882513,83.0050702],id:'ChIJOz8BirIxjjkRhaG627wytIw',d:'Green Garden, a rooftop restaurant close to the ghat.'},
-{n:'Rest at home',t:T(14,45),opt:4,d:'Drop the shopping bags. Leave your smartwatch here and set off again by 4:00.'},
+{n:'Rest at home',t:T(14,45),opt:4,d:'Drop the shopping bags and pack for Friday’s checkout. Leave your smartwatch here and set off again by 4:00.'},
 {n:'Free aarti seat, Dashashwamedh',t:T(16,45),by:'auto',fix:1,ll:DASH,d:'Take the raised central steps facing the platforms. If they are full, move to Rajendra Prasad Ghat next door.'},
 {n:'Ganga Aarti',t:T(18),fix:1,d:'About 45 minutes. Stay seated afterwards until the crowd thins.'},
 {n:'Dinner at Prasadam',t:T(19,15),by:'walk',opt:1,ll:[25.3112493,83.008893],id:'ChIJ9f-cHyovjjkR0nhnqWp01Do',d:'Vegetarian, and a short walk from the temple. No auto needed.'},
 {n:'Kashi Vishwanath queue',t:T(20,45),by:'walk',fix:1,ll:[25.3114478,83.0093322],id:'ChIJz0y34zMvjjkRLD5QJy1zKBg',d:'Phones, smartwatches and cameras are banned. Use the free lockers near the help desk, and ask there for tonight’s entry cut-off.'},
 {n:'Shayan Aarti',t:T(22,30),fix:1,d:'Free, no ticket. You see the deity from outside the sanctum. The temple closes at 11:00; take an auto home.'}]},
-{t:'Sarnath, then the temples near home',s:'Leave at 10:00, once the fog has lifted. Sarnath’s museum is closed on Fridays, but the rest is open.',lab:{0:'Sarnath',5:'Sankat Mochan'},st:[
-{n:'Dhamek Stupa',t:T(10,45),by:'auto',ll:[25.3808943,83.0245648],id:'ChIJh3oawcIujjkRZH2OR83QYkQ',d:'The great stupa and monastery ruins where the Buddha first taught.'},
-{n:'Mulagandha Kuti Vihar',t:T(12),by:'walk',ll:[25.3812,83.0262],q:'Mulagandha Kuti Vihar Sarnath',d:'The life of the Buddha in wall paintings by the Japanese artist Kosetsu Nosu.'},
-{n:'Japanese Temple',t:T(12,45),by:'walk',opt:1,ll:[25.3769579,83.028601],id:'ChIJO6YdBecujjkRnmIkI2S7UBE',d:'A quiet wooden-style temple in a garden.'},
-{n:'Lunch at Veg Gali',t:T(13,30),by:'auto',ll:[25.3646564,83.018906],id:'ChIJN1qvrqgvjjkRFBhn58fnGSM',d:'Vegetarian, on the road back to the city.'},
-{n:'Break at home',t:T(15),opt:2,d:'Tea and 45 minutes off your feet.'},
-{n:'Sankat Mochan',t:T(15,45),by:'auto',ll:[25.2827795,83.0001741],id:'ChIJFekJmQsxjjkR0rn-P-nKYgw',d:'Tuesday and Saturday are its crowded days, so Friday is easier.'},
-{n:'Tulsi Manas and Durga Kund',t:T(16,45),by:'walk',ll:[25.2871543,82.9997245],id:'ChIJH0T66uYxjjkRMrsQ_Jcc6ao',d:'Two temples side by side: white marble, then deep red.'},
-{n:'Baati chokha dinner at Assi',t:T(18,30),by:'walk',ll:[25.287912,83.0066238],id:'ChIJD-Id0hIxjjkRxEZIEdAi6Qg',d:'Theth Kashi Baati Chokha. Pack tonight.'}]},
-{t:'Morning train to Ayodhya',s:'22345 Vande Bharat from Varanasi Junction. Check seats now and the running status before you leave, as fog delays trains.',lab:{},st:[
-{n:'Leave for Varanasi Junction',t:T(8,15),by:'auto',fix:1,q:'Varanasi Junction railway station',d:'Allow about an hour with city traffic.'},
-{n:'Vande Bharat departs',t:T(9,32),fix:1,d:'If it is full, hire a cab and leave after 9:00, when the fog is usually thinner.'},
-{n:'Arrive in Ayodhya',t:T(12,10),fix:1,q:'Ayodhya Dham Junction',d:'Check on your ticket which Ayodhya station you arrive at.'}]}];
+{t:'Check out by 10:00 and go to Ayodhya',s:'Book the cab on Thursday. If you would rather take the train, the 9:10 Vande Bharat is faster, but you must leave home by 8:00.',lab:{},st:[
+{n:'Sankat Mochan',t:T(7,45),by:'auto',ll:[25.2827795,83.0001741],id:'ChIJFekJmQsxjjkR0rn-P-nKYgw',d:'Optional, and under 1 km from home. Skip it if Shayan Aarti kept you up, or if you are taking the 9:10 train.'},
+{n:'Kachori breakfast at Lanka',t:T(8,45),by:'walk',ll:[25.2821159,83.0027919],id:'ChIJwTfKeYcxjjkRjo-MUU8EvB4',d:'Chachi Ki Dukaan, a short walk from the temple. It closes at 10:00.'},
+{n:'Check out and leave by cab',t:T(10),by:'auto',fix:1,q:'Ayodhya Dham, Uttar Pradesh',d:'The drive takes about 4 to 5 hours, and the fog is usually thinner by now. An hour at Sarnath on the way out adds about 1.5 hours; its museum is closed on Fridays.'},
+{n:'Reach Ayodhya',t:T(14,30),d:'In time to rest before the evening aarti on the Saryu.'},
+{n:'If you choose the train',d:'22489 Vande Bharat leaves Varanasi Junction at 9:10 and arrives at 11:34. 14017 leaves Varanasi City at 11:15 and arrives at 3:08. 14213 leaves the Junction at 2:00 and arrives at 5:40. Check seats and running status, as fog causes delays.',q:'Varanasi Junction railway station',by:'auto'}]}];
 const SHOPS=[
 {n:'Vishwanath Toys Emporium',w:'Lacquered wooden toys and brass puja items, in Vishwanath Gali. Cash only.',h:'9:00–8:30, closed Sunday',ll:[25.3102587,83.0095122],id:'ChIJvT_6BXovjjkRks-s9Sk6SSw'},
 {n:'Vishwanath Market',w:'Small shops for bangles, dupattas and souvenirs.',h:'10:00–9:00',ll:[25.309934,83.0094257],id:'ChIJfbh5dx4ujjkRloNs_ZXOkIU'},
@@ -138,8 +131,8 @@ const SHOPS=[
 {n:'Suvidha Sarees',w:'Banarasi silk and lehengas, on the way down to the river.',h:'10:00–8:30, closed Sunday',ll:[25.3075602,83.0095892],id:'ChIJwf__5h0ujjkR4JBWyU_pYoA'},
 {n:'Kashi Chat Bhandar',w:'Tamatar chaat and chura matar. It opens at 3:00, so save it for Thursday evening in place of dinner.',h:'3:00–10:30 pm',ll:[25.3094396,83.006066],id:'ChIJzVJsDh0ujjkRNgOkrotno6g'}];
 const KEY='kashi-2026';
-let S={done:{},late:[0,0,0,0],list:[['Banarasi saree or dupatta',0],['Wooden toys',0],['Brass diya',0],['Rudraksha mala',0]]};
-try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.done&&Array.isArray(o.late)&&Array.isArray(o.list))S=o}catch(e){}
+let S={done:{},v:2,late:[0,0,0,0],list:[['Banarasi saree or dupatta',0],['Wooden toys',0],['Brass diya',0],['Rudraksha mala',0]]};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.done&&Array.isArray(o.late)&&Array.isArray(o.list)){S=o;if(S.v!==2){S.v=2;for(const k in S.done)if(/^[23]-/.test(k))delete S.done[k]}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let D=0,RUNS=[],R=0;const HOSTED=/^http/.test(location.protocol)&&!window.claude&&!/claude/.test(location.hostname);
 const clock=m=>{const h=Math.floor(m/60)%24;return (h%12||12)+':'+String(m%60).padStart(2,'0')+(h<12?' am':' pm')};
@@ -158,7 +151,7 @@ function plan(){
 const pick=()=>document.querySelectorAll('#picks button').forEach((b,i)=>b.classList.toggle('main',i===R));
 const show=i=>{R=i;pick();const q=RUNS[i];$('gmap').dataset.src='https://maps.google.com/maps?saddr='+pt(q[0])+'&daddr='+q.slice(1).map(pt).join('+to:')+'&dirflg=w&output=embed';if($('live').open)$('gmap').src=$('gmap').dataset.src;else $('gmap').removeAttribute('src')};
 function draw(){
-  const day=DAYS[D],P=plan();$('mapbox').hidden=D===3;
+  const day=DAYS[D],P=plan();$('mapbox').hidden=D===2;
   $('dt').textContent=day.t;$('ds').textContent=day.s;
   // Google Maps on phones takes three stops between start and end
   let runs=[],c=[];day.st.forEach((s,i)=>{if(!s.ll)return;if(s.by==='walk'&&c.length){if(c.length===5){runs.push(c);c=[c[4]]}c.push(s)}else{if(c.length>1)runs.push(c);c=[s]}});if(c.length>1)runs.push(c);
@@ -166,19 +159,19 @@ function draw(){
   // Other sites' frames are blocked inside Claude, so the live map only shows on your own hosting
   $('live').hidden=!HOSTED||!runs.length;
   if(HOSTED&&runs.length){$('picks').innerHTML=runs.map((q,i)=>`<button class="btn" data-r="${i}">${esc(q[0].n)} to ${esc(q[q.length-1].n)}</button>`).join('');RUNS=runs;const key=D+'';if($('gmap').dataset.d!==key){$('gmap').dataset.d=key;show(0)}else pick()}
-  $('late').hidden=D===3;$('lo').textContent=S.late[D]?S.late[D]+' min late':'On time';
+  $('late').hidden=D===2;$('lo').textContent=S.late[D]?S.late[D]+' min late':'On time';
   let msg='';if(S.late[D]&&P.r){const F=day.st[P.f];if(P.cut?.length)msg='Skip '+P.cut.join(', then ')+'. ';
     if(F)msg+=P.late?`You would still reach ${F.n} ${P.late} min late, so shorten another stop.`:`You still make ${F.n} at ${clock(F.t)}.`;else msg+='Nothing left today has a fixed time, so everything just moves.'}
   else msg='Add the delay and the plan drops the least important stops to protect fixed times.';
   day.st.forEach((s,i)=>{if(s.last&&!S.done[D+'-'+i]&&P.r[i].t>s.last)msg=`${s.n} may close for midday before you get in. Go straight there now, or save it for the evening. `+msg});
   $('lm').textContent=msg;
   $('stops').innerHTML=day.st.map((s,i)=>{const k=D+'-'+i,r=P.r[i],prev=day.st[i-1],from=s.by==='walk'&&prev?.ll?prev:null;
-    return `<li class="stop${S.done[k]?' done':''}${r.drop?' drop':''}" id="s${i}"><div><time>${clock(r.t)}</time>${r.t!==s.t?`<s>${clock(s.t)}</s>`:''}${s.ll?`<span class="no">${i+1}</span>`:''}</div><div><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="row">${r.drop?'<span class="tag">Skip to catch up</span>':s.fix?'<span class="tag">Fixed time</span>':''}${s.ll||s.q?`<a class="btn" target="_blank" rel="noopener" href="${esc(s.by==='boat'?place(s):dir(s,from,s.by==='walk'?'walking':'driving'))}">${s.by==='boat'?'Open in Google Maps':s.by==='walk'?'Walk there':'Directions by road'}</a>`:''}${s.shop?'<a class="btn" href="#shopping">See shops</a>':''}</div></div><input type="checkbox" id="c${k}" data-k="${k}" aria-label="Visited: ${esc(s.n)}"${S.done[k]?' checked':''}></li>`}).join('');
+    return `<li class="stop${S.done[k]?' done':''}${r.drop?' drop':''}" id="s${i}"><div><time>${s.t?clock(r.t):'Or'}</time>${r.t!==s.t?`<s>${clock(s.t)}</s>`:''}${s.ll?`<span class="no">${i+1}</span>`:''}</div><div><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="row">${r.drop?'<span class="tag">Skip to catch up</span>':s.fix?'<span class="tag">Fixed time</span>':''}${s.ll||s.q?`<a class="btn" target="_blank" rel="noopener" href="${esc(s.by==='boat'?place(s):dir(s,from,s.by==='walk'?'walking':'driving'))}">${s.by==='boat'?'Open in Google Maps':s.by==='walk'?'Walk there':'Directions by road'}</a>`:''}${s.shop?'<a class="btn" href="#shopping">See shops</a>':''}</div></div><input type="checkbox" id="c${k}" data-k="${k}" aria-label="Visited: ${esc(s.n)}"${S.done[k]?' checked':''}></li>`}).join('');
   map(P);
 }
 const BANK=[[25.255,83.02],[25.272,83.0135],[25.281,83.0105],[25.2885,83.0074],[25.2944,83.0081],[25.2996,83.0085],[25.3052,83.0106],[25.3088,83.0131],[25.3124,83.0163],[25.3155,83.0207],[25.32,83.029],[25.3265,83.0393],[25.337,83.052],[25.35,83.066]];
 function map(P){
-  if(D===3)return;const svg=$('map'),W=svg.clientWidth;if(!W)return;
+  if(D===2)return;const svg=$('map'),W=svg.clientWidth;if(!W)return;
   const day=DAYS[D],X=p=>p[0]*111.2,Y=p=>p[1]*100.6,ps=day.st.map((s,i)=>({s,i})).filter(o=>o.s.ll);
   const xs=ps.map(o=>X(o.s.ll)),ys=ps.map(o=>Y(o.s.ll)),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
   const k=Math.min((W-72)/(x1-x0),260/(y1-y0+.5)),H=Math.max(230,(y1-y0+.55)*k+70),ox=(W-(x1-x0)*k)/2;
@@ -199,7 +192,7 @@ function map(P){
 }
 function list(){$('list').innerHTML=S.list.map((x,i)=>`<li><input type="checkbox" id="b${i}" data-i="${i}"${x[1]?' checked':''}><label for="b${i}">${esc(x[0])}</label><button data-x="${i}" aria-label="Remove ${esc(x[0])}">Remove</button></li>`).join('')||'<li><span></span><span>Nothing yet. Add your first item below.</span></li>'}
 function route(first){
-  let h=location.hash.slice(1);if(!/^(day-[1-4]|shopping)$/.test(h)){const n=new Date(),d=n.getFullYear()===2026&&n.getMonth()===11?n.getDate()-22:1;h='day-'+Math.min(4,Math.max(1,d))}
+  let h=location.hash.slice(1);if(!/^(day-[1-3]|shopping)$/.test(h)){const n=new Date(),d=n.getFullYear()===2026&&n.getMonth()===11?n.getDate()-22:1;h='day-'+Math.min(3,Math.max(1,d))}
   const shop=h==='shopping';$('dayview').hidden=shop;$('shop').hidden=!shop;
   document.querySelectorAll('#tabs a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(!shop){D=h.slice(4)-1;draw()}
