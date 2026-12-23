@@ -1,18 +1,16 @@
 # up-pilgrimage
 
-A mobile-first trip planner for Varanasi, 23–25 December 2026, with a tab for each day and one for shopping at Godowlia.
+An at-a-glance trip planner for Varanasi, 23–25 December 2026, made for one-handed use in crowds.
 
-- Numbered stops on a river map, with walking routes and directions in Google Maps
-- An optional live Google map of each walk
-- A "running late" control that drops optional stops to protect fixed times such as the boat and aarti
-- Visited ticks and a shopping list, saved in your browser
+- The next stop in large type, with the route to it drawn on a live Google map
+- Big Directions and Done buttons at the bottom of the screen
+- A "running late" control that drops optional stops to protect fixed times
+- Day tabs, and a Godowlia shopping list saved in your browser
 
-Everything is in `index.html`. There is no build step and no API key. Open the file, or serve the folder:
+Everything is in `index.html`. There is no build step and no API key. The Google map appears only when the page is served over http(s):
 
 ```
 python3 -m http.server
 ```
-
-The live map appears only when the page is served over http(s).
 
 To host it free, open Settings > Pages and deploy from the `main` branch, root folder.
