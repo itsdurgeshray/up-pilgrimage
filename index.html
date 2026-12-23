@@ -84,9 +84,9 @@ const DAYS=[
 {n:'Blue Lassi',h:'Cash only',t:T(13,35),by:'walk',opt:1,ll:[25.3123167,83.0114726],id:'ChIJ4U7M3B4ujjkR5zyUj3kBUgc',d:'One of the best-known lassi shops in the lanes. Cash only.'},
 {n:'Vishalakshi',h:'Open all day',t:T(14),by:'walk',ll:[25.3099438,83.011898],id:'ChIJdetsOR4ujjkRwWBAOqIv46k',d:'The Shaktipeeth above Mir Ghat. It is listed as open all day.'},
 {n:'Annapurna',h:'Shut 12:30 to 2:00',t:T(14,30),by:'walk',ll:[25.3104311,83.0100854],id:'ChIJ4fkMYx4ujjkRbpY4Imyrs6s',d:'It is Annapurna Jayanti today, so expect festival crowds. One local guide lists darshan again from 2:00, with the shortest lines from 2:15 to 3:45. Small handbags are allowed.'},
-{n:'Sunset boat',h:'One hour, back by 5:15',t:T(16),by:'walk',fix:1,ll:DASH,q:'Dashashwamedh Ghat, Varanasi',d:'Walk to Dashashwamedh and hire a private boat for an hour or so: past Manikarnika to the leaning Ratneshwar temple, then along the ghats. The full moon rises over the far bank. Ask to be dropped at Mir Ghat, away from the aarti crowd.'},
-{n:'Dinner at Prasadam',h:'Sit, eat, rest',t:T(17,45),by:'walk',ll:[25.3112493,83.008893],id:'ChIJ9f-cHyovjjkR0nhnqWp01Do',d:'Vegetarian, and a short walk from the temple. Take your time here, as the queue is next.'},
-{n:'Kashi Vishwanath queue',h:'No phones. Use the lockers',t:T(19),by:'walk',fix:1,ll:[25.3114478,83.0093322],id:'ChIJz0y34zMvjjkRLD5QJy1zKBg',d:'On Purnima the evening Sapta Rishi Aarti is listed earlier, 6:00 to 7:15, so darshan should reopen after it and run until about 9:00. Phones, smartwatches and cameras are banned. Use the free lockers near the help desk, and ask there about tonight’s timings.'},
+{n:'Man Mandir museum',h:'Last entry before 4:30',t:T(15,30),by:'walk',opt:1,ll:[25.30769,83.0108097],id:'ChIJscGV3-ExjjkRiTekCO0cwJ4',d:'A riverside palace with an old observatory and river views from the roof. On the way, look at the Kashi Vishwanath queue: if it is short, join it now and skip this. Darshan is likely to pause around 6:00 for the aarti.'},
+{n:'Dinner at Prasadam',h:'Sit, eat, rest',t:T(16,30),by:'walk',ll:[25.3112493,83.008893],id:'ChIJ9f-cHyovjjkR0nhnqWp01Do',d:'Vegetarian, and a short walk from the temple. Take your time here, as the queue is next.'},
+{n:'Kashi Vishwanath queue',h:'No phones. Use the lockers',t:T(18),by:'walk',fix:1,ll:[25.3114478,83.0093322],id:'ChIJz0y34zMvjjkRLD5QJy1zKBg',d:'Get in line early. On Purnima the evening Sapta Rishi Aarti is listed earlier, 6:00 to 7:15, so darshan should reopen after it and run until about 9:00. Phones, smartwatches and cameras are banned. Use the free lockers near the help desk, and ask there about tonight’s timings.'},
 {n:'Shayan Aarti',h:'Optional. Or go home',t:T(22,30),fix:1,d:'Free, no ticket, seen from outside the sanctum. If you already had darshan and are tired, skip it and go home. The temple closes at 11:00.'}]},
 {t:'South temples, ghats and Ganga Aarti',s:'',lab:{0:'Sankat Mochan',4:'Kedar Ghat',7:'_Aarti'},st:[
 {n:'Sankat Mochan',h:'Under 1 km from home',t:T(10),by:'auto',ll:[25.2827795,83.0001741],id:'ChIJFekJmQsxjjkR0rn-P-nKYgw',d:'Tuesday and Saturday are its crowded days, so Thursday is easier. It closes at 12:00.'},
@@ -112,8 +112,8 @@ const SHOPS=[
 {n:'Suvidha Sarees',w:'Banarasi silk and lehengas, on the way down to the river.',h:'10:00–8:30, closed Sunday',ll:[25.3075602,83.0095892],id:'ChIJwf__5h0ujjkR4JBWyU_pYoA'},
 {n:'Kashi Chat Bhandar',w:'Tamatar chaat and chura matar. It opens at 3:00, and is Thursday’s dinner stop.',h:'3:00–10:30 pm',ll:[25.3094396,83.006066],id:'ChIJzVJsDh0ujjkRNgOkrotno6g'}];
 const KEY='kashi-2026';
-let S={done:{},v:3,late:[0,0,0,0],list:[['Banarasi saree or dupatta',0],['Wooden toys',0],['Brass diya',0],['Rudraksha mala',0]]};
-try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.done&&Array.isArray(o.late)&&Array.isArray(o.list)){S=o;if(S.v!==3){S.v=3;S.done={};S.late=[0,0,0,0]}}}catch(e){}
+let S={done:{},v:4,late:[0,0,0,0],list:[['Banarasi saree or dupatta',0],['Wooden toys',0],['Brass diya',0],['Rudraksha mala',0]]};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.done&&Array.isArray(o.late)&&Array.isArray(o.list)){S=o;if(S.v!==4){S.v=4;S.done={};S.late=[0,0,0,0]}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 // Claude blocks other sites' frames, so the live Google map needs your own hosting
 const HOSTED=/^http/.test(location.protocol)&&!window.claude&&!/claude/.test(location.hostname);
