@@ -64,7 +64,7 @@ input:checked::after{content:"";width:8px;height:14px;border:solid var(--bg);bor
 #add{display:flex;gap:8px}#add input{flex:1;min-height:48px;border:2px solid var(--soft);border-radius:10px;background:var(--bg);padding:6px 12px}
 .tips{padding-left:20px;margin:8px 0 0}.tips li{margin-bottom:6px}
 </style>
-<section id="shop" class="wrap" hidden><h2>Godowlia shops</h2><p>Thursday, 3:45 to 4:30, then after the aarti until 8:00</p>
+<section id="shop" class="wrap" hidden><h2>Godowlia shops</h2><p>Thursday, 3:00 to 4:30, before the aarti</p>
 <div class="cols"><div id="shops"></div><div>
 <div class="panel"><h3>Your shopping list</h3><ul class="list" id="list"></ul><form id="add"><input id="item" maxlength="80" placeholder="Add something" aria-label="Add something to buy" autocomplete="off"><button class="btn main">Add</button></form></div>
 <div class="panel"><h3>Buy well</h3><ul class="tips"><li>For pure silk, ask for the Silk Mark tag. A handloom saree has loose or cut threads on the back and pin marks along the edge.</li><li>Compare two shops before paying, and get a proper bill for sarees.</li><li>Be wary of anyone who offers to lead you to a shop. They usually earn commission.</li><li>Carry cash for the small lanes. Pack brass and toys in checked or main luggage.</li></ul></div></div></div></section>
@@ -77,28 +77,22 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const DASH=[25.3069,83.0104],ASSI=[25.2882947,83.0066761],ASSIID='ChIJOQPsSewxjjkRdIKIbdJ7pBI';
 // t start, fix = cannot move, opt = order in which to drop when late, by = how you arrive
 const DAYS=[
-{t:'Kaal Bhairav to Kashi Vishwanath',s:'',lab:{0:'_Kaal Bhairav',5:'Annapurna'},st:[
-{n:'Kaal Bhairav',h:'Join the queue first',t:T(10,45),last:T(11,30),by:'auto',ll:[25.318382,83.0159423],id:'ChIJ_e6kWwAvjjkR-H7-i8Laqcc',d:'Join the queue first and buy prasad on the way. Allow 90 minutes, as it is Purnima. The midday closing is reported between 12:00 and 1:30.'},
-{n:'Kachori lunch',h:'Ram Bhandar, Chaukhamba',t:T(12,20),by:'walk',opt:2,ll:[25.3149179,83.0139687],id:'ChIJg6c3XeAxjjkRJNl9Ow465vQ',d:'Look for malaiyo stalls by Gopal Mandir, then eat kachori and jalebi at Ram Bhandar, Chaukhamba. Malaiyo often sells out by late morning.'},
-{n:'Pita Maheshwar',h:'Shivling seen through the floor',t:T(13,10),by:'walk',ll:[25.3128383,83.0138943],id:'ChIJzwW7obwvjjkRkcVpZG8Aysk',d:'A Shivling deep below Sheetla Gali, seen through a hole in the floor. Hours are not fixed, so ask at Ram Bhandar before walking over.'},
-{n:'Blue Lassi',h:'Cash only',t:T(13,35),by:'walk',opt:1,ll:[25.3123167,83.0114726],id:'ChIJ4U7M3B4ujjkR5zyUj3kBUgc',d:'One of the best-known lassi shops in the lanes. Cash only.'},
-{n:'Vishalakshi',h:'Open all day',t:T(14),by:'walk',ll:[25.3099438,83.011898],id:'ChIJdetsOR4ujjkRwWBAOqIv46k',d:'The Shaktipeeth above Mir Ghat. It is listed as open all day.'},
-{n:'Annapurna',h:'Shut 12:30 to 2:00',t:T(14,30),by:'walk',ll:[25.3104311,83.0100854],id:'ChIJ4fkMYx4ujjkRbpY4Imyrs6s',d:'It is Annapurna Jayanti today, so expect festival crowds. One local guide lists darshan again from 2:00, with the shortest lines from 2:15 to 3:45. Small handbags are allowed.'},
-{n:'Man Mandir museum',h:'Last entry before 4:30',t:T(15,30),by:'walk',opt:1,ll:[25.30769,83.0108097],id:'ChIJscGV3-ExjjkRiTekCO0cwJ4',d:'A riverside palace with an old observatory and river views from the roof. On the way, look at the Kashi Vishwanath queue: if it is short, join it now and skip this. Darshan is likely to pause around 6:00 for the aarti.'},
-{n:'Dinner at Prasadam',h:'Sit, eat, rest',t:T(16,30),by:'walk',ll:[25.3112493,83.008893],id:'ChIJ9f-cHyovjjkR0nhnqWp01Do',d:'Vegetarian, and a short walk from the temple. Take your time here, as the queue is next.'},
-{n:'Kashi Vishwanath queue',h:'No phones. Use the lockers',t:T(18),by:'walk',fix:1,ll:[25.3114478,83.0093322],id:'ChIJz0y34zMvjjkRLD5QJy1zKBg',d:'Get in line early. On Purnima the evening Sapta Rishi Aarti is listed earlier, 6:00 to 7:15, so darshan should reopen after it and run until about 9:00. Phones, smartwatches and cameras are banned. Use the free lockers near the help desk, and ask there about tonight’s timings.'},
-{n:'Shayan Aarti',h:'Optional. Or go home',t:T(22,30),fix:1,d:'Free, no ticket, seen from outside the sanctum. If you already had darshan and are tired, skip it and go home. The temple closes at 11:00.'}]},
-{t:'South temples, ghats and Ganga Aarti',s:'',lab:{0:'Sankat Mochan',4:'Kedar Ghat',7:'_Aarti'},st:[
-{n:'Sankat Mochan',h:'Under 1 km from home',t:T(10),by:'auto',ll:[25.2827795,83.0001741],id:'ChIJFekJmQsxjjkR0rn-P-nKYgw',d:'Tuesday and Saturday are its crowded days, so Thursday is easier. It closes at 12:00.'},
-{n:'Tulsi Manas and Durga Kund',h:'Go before 12:00',t:T(10,50),by:'walk',ll:[25.2871543,82.9997245],id:'ChIJH0T66uYxjjkRMrsQ_Jcc6ao',d:'Two temples side by side: white marble, then deep red.'},
-{n:'Lunch at Nathu’s',h:'Vegetarian, near Sankat Mochan',t:T(12),by:'walk',ll:[25.2841069,83.0026227],id:'ChIJc1uRDJkxjjkRQYoBHv5-nF4',d:'Sit-down vegetarian lunch. Home is close if you want a short rest and to start packing.'},
-{n:'Chet Singh Ghat',h:'Fortress on the river',t:T(13,45),by:'walk',opt:1,ll:[25.2944178,83.0072716],id:'ChIJ7cArc-8xjjkRZLGO7xpgfpw',d:'Walk down to Assi and turn north along the river. This is the fortress-palace rising straight from the water.'},
-{n:'Gauri Kedareshwar',h:'Red and white steps',t:T(14,20),by:'walk',ll:[25.299604,83.0071217],id:'ChIJp8pXumYxjjkRDi_jr8Ufh-M',d:'Above the red and white steps of Kedar Ghat. You pass Harishchandra just before it, a cremation ghat, so put cameras away.'},
-{n:'Darbhanga Ghat',h:'Palace pillars, wall art',t:T(15,10),by:'walk',ll:[25.3052264,83.0097015],id:'ChIJ9azghuExjjkRwvHzERc5alU',d:'The sandstone palace with tall pillars. Look for the wall art on the way, around Pandey Ghat.'},
-{n:'Shopping at Godowlia',shop:1,h:'Laxmi Saree Ghar first',t:T(15,45),by:'walk',opt:2,ll:[25.3090721,83.0085044],id:'ChIJLRH48owvjjkRQlUQPqKvYVk',d:'Sarees at Laxmi, then toys and brass in Vishwanath Gali. Laxmi is open until 8:00, so you can finish after the aarti.'},
+{t:'Covered on Wednesday',s:'',lab:{0:'_Kaal Bhairav',1:'Vishalakshi'},st:[
+{n:'Kaal Bhairav',h:'Join the queue first',t:T(10,45),last:T(11,30),by:'auto',ll:[25.318382,83.0159423],id:'ChIJ_e6kWwAvjjkR-H7-i8Laqcc',d:'Covered on Wednesday.'},
+{n:'Vishalakshi',h:'Open all day',t:T(14),by:'walk',ll:[25.3099438,83.011898],id:'ChIJdetsOR4ujjkRwWBAOqIv46k',d:'Covered on Wednesday.'},
+{n:'Kashi Vishwanath',h:'No phones. Use the lockers',t:T(18),by:'walk',fix:1,ll:[25.3114478,83.0093322],id:'ChIJz0y34zMvjjkRLD5QJy1zKBg',d:'Covered on Wednesday.'}]},
+{t:'South temples, ghats, Pita Maheshwar and Ganga Aarti',s:'',lab:{0:'Sankat Mochan',3:'Kedar Ghat',8:'_Aarti'},st:[
+{n:'Sankat Mochan',h:'Under 1 km from home',t:T(9),by:'auto',ll:[25.2827795,83.0001741],id:'ChIJFekJmQsxjjkR0rn-P-nKYgw',d:'Tuesday and Saturday are its crowded days, so Thursday is easier. It closes at 12:00.'},
+{n:'Tulsi Manas and Durga Kund',h:'Go before 12:00',t:T(9,50),by:'walk',ll:[25.2871543,82.9997245],id:'ChIJH0T66uYxjjkRMrsQ_Jcc6ao',d:'Two temples side by side: white marble, then deep red.'},
+{n:'Chet Singh Ghat',h:'Fortress on the river',t:T(11),by:'walk',opt:1,ll:[25.2944178,83.0072716],id:'ChIJ7cArc-8xjjkRZLGO7xpgfpw',d:'Walk down to Assi and turn north along the river. This is the fortress-palace rising straight from the water.'},
+{n:'Gauri Kedareshwar',h:'Red and white steps',t:T(11,30),by:'walk',ll:[25.299604,83.0071217],id:'ChIJp8pXumYxjjkRDi_jr8Ufh-M',d:'Above the red and white steps of Kedar Ghat. You pass Harishchandra just before it, a cremation ghat, so put cameras away.'},
+{n:'Darbhanga Ghat',h:'Palace pillars, wall art',t:T(12,20),by:'walk',ll:[25.3052264,83.0097015],id:'ChIJ9azghuExjjkRwvHzERc5alU',d:'The sandstone palace with tall pillars. Look for the wall art on the way, around Pandey Ghat.'},
+{n:'Lunch at Prasadam',h:'Sit, eat, rest',t:T(13),by:'walk',ll:[25.3112493,83.008893],id:'ChIJ9f-cHyovjjkR0nhnqWp01Do',d:'Vegetarian, near Godowlia. This is your main break today, so take your time.'},
+{n:'Pita Maheshwar',h:'Shivling seen through the floor',t:T(14,15),by:'walk',ll:[25.3128383,83.0138943],id:'ChIJzwW7obwvjjkRkcVpZG8Aysk',d:'In Sheetla Gali. The Shivling sits deep below, and you see it through a hole in the ground, which one guide says is possible all year even when the temple is shut.'},
+{n:'Shopping at Godowlia',shop:1,h:'Toys, brass, then sarees',t:T(15),by:'walk',opt:2,ll:[25.3102587,83.0095122],id:'ChIJvT_6BXovjjkRks-s9Sk6SSw',d:'Start in Vishwanath Gali for toys and brass, then sarees at Laxmi Saree Ghar on the way to the ghat. Laxmi closes at 8:00, so you can also finish after the aarti.'},
 {n:'Aarti seat, Dashashwamedh',h:'Raised central steps',t:T(16,45),by:'walk',fix:1,ll:DASH,q:'Dashashwamedh Ghat, Varanasi',d:'Take the raised central steps facing the platforms. If they are full, move to Rajendra Prasad Ghat next door.'},
 {n:'Ganga Aarti',h:'Stay seated until it clears',t:T(18),fix:1,d:'About 45 minutes. Stay seated afterwards until the crowd thins.'},
-{n:'Dinner at Kashi Chat Bhandar',h:'Tamatar chaat, chura matar',t:T(19,20),by:'walk',ll:[25.3094396,83.006066],id:'ChIJzVJsDh0ujjkRNgOkrotno6g',d:'Finish any shopping first, then eat here. Take an auto home by 8:30 and pack for Friday’s checkout.'}]},
+{n:'Dinner at Kashi Chat Bhandar',h:'Tamatar chaat, chura matar',t:T(19,20),by:'walk',ll:[25.3094396,83.006066],id:'ChIJzVJsDh0ujjkRNgOkrotno6g',d:'Open until 10:30. Take an auto home by 8:30 and pack for Friday’s checkout.'}]},
 {t:'Check out by 10:00 and go to Ayodhya',s:'Book the cab on Thursday. If you would rather take the train, the 9:10 Vande Bharat is faster, but you must leave home by 8:00.',lab:{},st:[
 {n:'Breakfast at Lanka',h:'Chachi’s, until 10:00',t:T(8,45),by:'auto',ll:[25.2821159,83.0027919],id:'ChIJwTfKeYcxjjkRjo-MUU8EvB4',d:'Chachi Ki Dukaan, under 1 km from home. It closes at 10:00.'},
 {n:'Check out and leave by cab',h:'Book the cab on Thursday',t:T(10),by:'auto',fix:1,q:'Ayodhya Dham, Uttar Pradesh',d:'The drive takes about 4 to 5 hours, and the fog is usually thinner by now. An hour at Sarnath on the way out adds about 1.5 hours; its museum is closed on Fridays.'},
@@ -112,8 +106,8 @@ const SHOPS=[
 {n:'Suvidha Sarees',w:'Banarasi silk and lehengas, on the way down to the river.',h:'10:00–8:30, closed Sunday',ll:[25.3075602,83.0095892],id:'ChIJwf__5h0ujjkR4JBWyU_pYoA'},
 {n:'Kashi Chat Bhandar',w:'Tamatar chaat and chura matar. It opens at 3:00, and is Thursday’s dinner stop.',h:'3:00–10:30 pm',ll:[25.3094396,83.006066],id:'ChIJzVJsDh0ujjkRNgOkrotno6g'}];
 const KEY='kashi-2026';
-let S={done:{},v:4,late:[0,0,0,0],list:[['Banarasi saree or dupatta',0],['Wooden toys',0],['Brass diya',0],['Rudraksha mala',0]]};
-try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.done&&Array.isArray(o.late)&&Array.isArray(o.list)){S=o;if(S.v!==4){S.v=4;S.done={};S.late=[0,0,0,0]}}}catch(e){}
+let S={done:{'0-0':1,'0-1':1,'0-2':1},v:5,late:[0,0,0,0],list:[['Banarasi saree or dupatta',0],['Wooden toys',0],['Brass diya',0],['Rudraksha mala',0]]};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.done&&Array.isArray(o.late)&&Array.isArray(o.list)){S=o;if(S.v!==5){S.v=5;S.done={'0-0':1,'0-1':1,'0-2':1};S.late=[0,0,0,0]}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 // Claude blocks other sites' frames, so the live Google map needs your own hosting
 const HOSTED=/^http/.test(location.protocol)&&!window.claude&&!/claude/.test(location.hostname);
