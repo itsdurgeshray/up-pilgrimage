@@ -1,6 +1,6 @@
 # up-pilgrimage
 
-An at-a-glance trip planner for Varanasi, 23–27 December 2026, with a day trip to Ayodhya, made for one-handed use in crowds.
+An at-a-glance trip planner for Varanasi, Prayagraj and Ayodhya, 23–27 December 2026, made for one-handed use in crowds.
 
 - The next stop in large type, with the route to it drawn on a live Google map
 - Big Directions and Done buttons at the bottom of the screen

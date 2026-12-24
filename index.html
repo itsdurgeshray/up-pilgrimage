@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kashi trip planner</title>
-<meta name="claude:search" content="An at-a-glance Varanasi itinerary app for 23 to 27 December, with an Ayodhya day trip. It shows the next stop in large type, the route to it, and big Directions and Done buttons, with day tabs and a Godowlia shopping list. Plain white screen with one red accent. Also a travel planner, trip checklist, temple and ghat guide.">
+<meta name="claude:search" content="An at-a-glance Varanasi itinerary app for 23 to 27 December, with Prayagraj and Ayodhya. It shows the next stop in large type, the route to it, and big Directions and Done buttons, with day tabs and a Godowlia shopping list. Plain white screen with one red accent. Also a travel planner, trip checklist, temple and ghat guide.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#fff);--soft:light-dark(#555,#bbb);--line:light-dark(#ddd,#383838);--red:#b3202f;--redt:light-dark(#a81c2b,#ff9a9d);--river:light-dark(#0e6470,#1d7683);--city:light-dark(#f1f1f1,#222);--gold:#ffc22e;--tint:light-dark(#f4f4f4,#1e1e1e)}
@@ -25,8 +25,8 @@ nav a[aria-current]{color:var(--ink);font-weight:800;border-color:var(--red)}
 #nn{font-size:clamp(36px,10.5vw,52px);margin-top:4px}#nh{font-size:21px;margin-top:6px}
 #warn{background:var(--gold);color:#111;font-weight:600;border-radius:10px;padding:10px 14px;margin-top:12px}
 </style>
-<h1 class="sr">Kashi trip planner, 23–27 December</h1>
-<nav aria-label="Days"><div class="wrap" id="tabs"><a href="#day-2" aria-label="Thursday 24">Thu 24</a><a href="#day-3" aria-label="Friday 25, Ayodhya">Fri 25</a><a href="#day-4" aria-label="Saturday 26">Sat 26</a><a href="#day-5" aria-label="Sunday 27, Delhi">Sun 27</a><a href="#ghats">Ghats</a><a href="#shopping">Shop</a></div></nav>
+<h1 class="sr">Kashi, Prayagraj and Ayodhya trip planner, 23–27 December</h1>
+<nav aria-label="Days"><div class="wrap" id="tabs"><a href="#day-2" aria-label="Thursday 24">Thu 24</a><a href="#day-3" aria-label="Friday 25, to Prayagraj">Fri 25</a><a href="#day-4" aria-label="Saturday 26, Sangam and Ayodhya">Sat 26</a><a href="#day-5" aria-label="Sunday 27, Ayodhya and Delhi">Sun 27</a><a href="#ghats">Ghats</a><a href="#shopping">Shop</a></div></nav>
 <main><section id="dayview">
 <div class="wrap" id="next"><p id="nt"></p><h2 id="nn"></h2><p id="nh"></p><p id="warn" hidden></p></div>
 <style>
@@ -70,7 +70,7 @@ input:checked::after{content:"";width:8px;height:14px;border:solid var(--bg);bor
 #ghat figcaption{font-size:13px;color:var(--soft);margin-top:4px}#ghat h3{font-size:26px;font-weight:800}#ghat .walk{color:var(--redt);font-weight:600}#ghat .btn{margin-top:10px}
 </style>
 <section id="ghat" class="wrap" hidden><h2>Ghats, south to north</h2><p>One connected walk from Assi: about 2 km to Dashashwamedh, keeping the river on your right. Ignore Google’s walking route here, as it goes inland and is longer.</p><ol id="glist"></ol></section>
-<section id="shop" class="wrap" hidden><h2>Godowlia shops</h2><p>Saturday from 3:30, after Sarnath</p>
+<section id="shop" class="wrap" hidden><h2>Godowlia shops</h2><p>Friday from 2:00, before the train</p>
 <div class="cols"><div id="shops"></div><div>
 <div class="panel"><h3>Your shopping list</h3><ul class="list" id="list"></ul><form id="add"><input id="item" maxlength="80" placeholder="Add something" aria-label="Add something to buy" autocomplete="off"><button class="btn main">Add</button></form></div>
 <div class="panel"><h3>Buy well</h3><ul class="tips"><li>For pure silk, ask for the Silk Mark tag. A handloom saree has loose or cut threads on the back and pin marks along the edge.</li><li>Compare two shops before paying, and get a proper bill for sarees.</li><li>Be wary of anyone who offers to lead you to a shop. They usually earn commission.</li><li>Carry cash for the small lanes. Pack brass and toys in checked or main luggage.</li></ul></div></div></div></section>
@@ -102,30 +102,34 @@ const DAYS=[
 {n:'Golden hour boat',h:'One hour. Agree the price first',t:T(16),by:'walk',fix:1,ll:DASH,q:'Dashashwamedh Ghat, Varanasi',d:'Ask for a round trip south to Kedar Ghat and back, to see the palaces you walked past from the water. The sun sets behind the ghats a little after 5:00. Be back by 5:00 for your seat. Shared boats cost less than private ones.'},
 {n:'Aarti seat, Dashashwamedh',h:'Go straight from the boat',t:T(17),by:'walk',fix:1,ll:DASH,q:'Dashashwamedh Ghat, Varanasi',d:'Take the raised central steps facing the platforms. If they are full, move to Rajendra Prasad Ghat next door.'},
 {n:'Ganga Aarti',h:'Stay seated until it clears',t:T(18),fix:1,d:'About 45 minutes. Stay seated afterwards until the crowd thins.'},
-{n:'Dinner at Kashi Chat Bhandar',h:'Tamatar chaat, chura matar',t:T(19,10),by:'walk',ll:[25.3094396,83.006066],id:'ChIJzVJsDh0ujjkRNgOkrotno6g',d:'Open until 10:30. Take an auto home by 8:15 and sleep early, as Friday starts at 5:15.'}]},
-{t:'Ayodhya day trip',s:'',lab:{},nomap:1,st:[
-{n:'Leave for the station',h:'Auto from Assi crossing',t:T(5,15),by:'auto',fix:1,ll:[25.3268,82.9867],q:'Varanasi Junction railway station',d:'Fix the auto tonight. Carry photo ID, water and a light bag; big luggage stays at the homestay.'},
-{n:'14225 to Ayodhya',pin:1,h:'Varanasi Junction to Ayodhya Dham',t:T(6,20),fix:1,ll:[26.7878796,82.2005827],d:'Leaves 6:20, arrives 9:20. One timetable lists it as unreserved, so check IRCTC today; if so, buy at the counter and come early for a seat. Fallback: 22489 Vande Bharat at 9:10, arriving 11:34, then return on 14226 at 6:41 pm.'},
-{n:'Ram Mandir',h:'Be in line by 10:00',t:T(9,45),last:T(11),by:'auto',local:1,ll:[26.7955933,82.194407],id:'ChIJv_B5MM0HmjkR3Kk7siPoiVU',d:'Go here first. Darshan stops at about 12:00, and sources differ on whether it restarts at 1:00 or 2:00. Leave phones and bags in the lockers.'},
-{n:'Hanuman Garhi',h:'Shuts 12:00 to 4:00',t:T(11,30),by:'walk',opt:1,ll:[26.795608,82.201895],id:'ChIJFWr525IHmjkRnR3jcg8FyWg',d:'A steep flight of steps to the top. If the Ram Mandir queue runs long, see it from below and go on to lunch.'},
-{n:'Lunch near Hanuman Garhi',h:'Shree Annapurna Rasoi',t:T(12,15),by:'walk',ll:[26.7948805,82.2011681],id:'ChIJE-xNKwAHmjkRXdiSI7-OSzQ',d:'Vegetarian thalis and dosas, a short walk from the temple.'},
-{n:'Ram ki Paidi',h:'Ghats on the Saryu',t:T(13,30),by:'auto',local:1,opt:2,ll:[26.8097577,82.2053665],id:'ChIJ94PpegAHmjkRe6JtcXlSgWc',d:'Take an e-rickshaw. If you missed Ram Mandir in the morning, go back there now instead.'},
-{n:'Ayodhya Dham station',h:'Be there 30 minutes early',t:T(15,15),by:'auto',local:1,fix:1,ll:[26.7878796,82.2005827],id:'ChIJT9AoKOwHmjkROjjuSK8Lnao',d:'22490 Vande Bharat leaves at 3:48 and stops for only 2 minutes. Check its running status from noon.'},
-{n:'Back in Varanasi',pin:1,h:'About 6:25, then auto to Assi',t:T(18,25),fix:1,ll:[25.3268,82.9867],d:'Dinner near Assi. If the Vande Bharat is missed or late, 14226 leaves Ayodhya at 6:41 pm and arrives at 10:20.'}]},
-{t:'Sarnath and shopping',s:'',lab:{1:'Sarnath',4:'Godowlia',5:'Assi'},st:[
-{n:'Sarnath Museum',h:'Open today, 10:00 to 5:00',t:T(11),by:'auto',ll:[25.3762,83.0227],q:'Sarnath Archaeological Museum',d:'Sleep in and leave at 10:00. The museum holds the Ashoka Lion Capital.'},
-{n:'Dhamek Stupa',h:'Stupa and monastery ruins',t:T(12),by:'walk',ll:[25.3808943,83.0245648],id:'ChIJh3oawcIujjkRZH2OR83QYkQ',d:'The Buddha gave his first teaching here.'},
-{n:'Mulagandha Kuti Vihar',h:'Japanese murals',t:T(12,45),by:'walk',ll:[25.3812,83.0262],q:'Mulagandha Kuti Vihar Sarnath',d:'The life of the Buddha, painted by the Japanese artist Kosetsu Nosu.'},
-{n:'Lunch at Veg Gali',h:'On the road back',t:T(13,30),by:'auto',local:1,ll:[25.3646564,83.018906],id:'ChIJN1qvrqgvjjkRFBhn58fnGSM',d:'Vegetarian, open all afternoon.'},
-{n:'Shopping at Godowlia',shop:1,h:'Laxmi, then Vishwanath Gali',t:T(15,30),by:'auto',local:1,ll:[25.3090721,83.0085044],id:'ChIJLRH48owvjjkRQlUQPqKvYVk',d:'Sarees at Laxmi Saree Ghar, then toys and brass in Vishwanath Gali.'},
-{n:'Assi aarti',h:'Smaller aarti, next to home',t:T(18,15),by:'auto',local:1,fix:1,ll:ASSI,id:ASSIID,d:'An easy last evening. Have dinner near Assi and pack.'}]},
-{t:'Train to Delhi',s:'',lab:{},nomap:1,st:[
-{n:'Breakfast and a last walk',pin:1,h:'Assi Ghat',t:T(8,30),fix:1,ll:ASSI,id:ASSIID,d:'Back by 11:00 to pack.'},
-{n:'Check out',pin:1,h:'12 noon, with all your luggage',t:T(12),fix:1,ll:ASSI,d:'Confirm the extra nights and the noon checkout with your host today.'},
-{n:'Early lunch near Assi',pin:1,h:'Keep your bags with you',t:T(12,15),fix:1,ll:ASSI,d:'Pick up water and snacks for the train too.'},
-{n:'Leave for the station',h:'Auto or cab from Assi crossing',t:T(13,15),by:'auto',fix:1,ll:[25.3268,82.9867],q:'Varanasi Junction railway station',d:'Allow an hour or more for city traffic.'},
-{n:'22435 to New Delhi',h:'Vande Bharat, Varanasi Junction',t:T(15),fix:1,d:'Leaves at 3:00 pm and is due at New Delhi at 11:00 pm. Book this today, as it is a holiday Sunday.'},
-{n:'If 22435 is full',d:'22415 Vande Bharat leaves at 6:00 am and arrives at 2:05 pm. 27421 Vande Bharat Sleeper leaves at 8:50 pm and arrives at 6:10 am. 12559 Shiv Ganga leaves Banaras station, not the Junction, at 10:15 pm.',q:'Varanasi Junction railway station',by:'auto'}]}];
+{n:'Dinner at Kashi Chat Bhandar',h:'Tamatar chaat, chura matar',t:T(19,10),by:'walk',ll:[25.3094396,83.006066],id:'ChIJzVJsDh0ujjkRNgOkrotno6g',d:'Open until 10:30. Take an auto home by 8:15 and start packing, as you check out at noon on Friday.'}]},
+{t:'Last day in Kashi',s:'',lab:{},nomap:1,st:[
+{n:'New Vishwanath Temple, BHU',h:'About 3 km from Assi',t:T(9,30),by:'auto',opt:1,ll:[25.2659,82.9880],q:'Shri Vishwanath Mandir BHU Varanasi',d:'Sleep in first. A calm campus temple; skip it if packing runs late.'},
+{n:'Check out',pin:1,h:'12 noon, leave bags with your host',t:T(12),fix:1,ll:ASSI,d:'Ask today if they can keep your bags until 5:00.'},
+{n:'Lunch near Assi',pin:1,h:'Next to home',t:T(12,30),ll:ASSI,d:'Then take an auto to Godowlia by 1:40.'},
+{n:'Shopping at Godowlia',shop:1,h:'Laxmi, then Vishwanath Gali',t:T(14),by:'auto',opt:2,ll:[25.3090721,83.0085044],id:'ChIJLRH48owvjjkRQlUQPqKvYVk',d:'Sarees at Laxmi Saree Ghar, then toys and brass in Vishwanath Gali. Leave by 4:15.'},
+{n:'Collect bags at Assi',h:'Back by 5:00',t:T(16,45),by:'auto',local:1,fix:1,ll:ASSI,id:ASSIID,d:'Pick up dinner to eat on the train.'},
+{n:'Leave for the station',h:'Varanasi Junction, not Banaras',t:T(17,15),by:'auto',fix:1,ll:[25.3268,82.9867],q:'Varanasi Junction railway station',d:'Allow an hour for evening traffic.'},
+{n:'Train to Prayagraj',pin:1,h:'6:55 pm, arrives 9:30 pm',t:T(18,55),fix:1,ll:[25.4452743,81.8253417],id:'ChIJG71RcD3LmjkRPj-HhgWSyBM',d:'11044 Ballia to Dadar Express. Backups: 12792 at 5:00 pm, or 12166 at 8:20 pm, arriving 11:00.'},
+{n:'Hotel in Civil Lines',h:'Near Prayagraj Junction',t:T(21,45),by:'auto',local:1,fix:1,ll:[25.4496342,81.8328045],id:'ChIJjwfXxNrKmjkRgPy3veLGGnQ',d:'The map shows Hotel Kanha Shyam. Max Hotel is inside the station compound. Tell them you will arrive late.'}]},
+{t:'Sangam snan, then Ayodhya',s:'',lab:{},nomap:1,st:[
+{n:'Sangam snan by boat',h:'Leave the hotel by 7:45',t:T(8,30),by:'auto',from:[25.4496342,81.8328045],ll:[25.4257888,81.8828024],id:'ChIJKe9NNQBLhTkRa6jj9DJxj4I',d:'Go after the fog lifts. Agree the full return fare before you board; a shared seat is about ₹100 to ₹300. Carry a towel, dry clothes and a bag for wet ones. Wear a life jacket.'},
+{n:'Lete Hanuman Mandir',h:'Open until 2:00 pm',t:T(10,15),by:'auto',local:1,ll:[25.4335691,81.8791422],id:'ChIJXVQfM7BKhTkR4OA29AOfZR0',d:'The reclining Hanuman beside the fort. Saturday is busy, so go straight from the boat.'},
+{n:'Akshayavat, Patalpuri',h:'Inside the fort',t:T(11),by:'walk',opt:1,ll:[25.4303579,81.8768197],id:'ChIJpyZ5z7FKhTkRdngjV92Nkag',d:'The sacred banyan and an underground temple. Carry photo ID.'},
+{n:'Check out and lunch',h:'Veggie Veg, Civil Lines',t:T(12,30),by:'auto',local:1,ll:[25.4507578,81.8336423],id:'ChIJJx4jcQHLmjkR1vd96ree3Qc',d:'Vegetarian, open from 11:00. Ask the hotel for a checkout at 12:30.'},
+{n:'Cab to Ayodhya',h:'About 168 km, 4 hours',t:T(13,45),by:'auto',local:1,fix:1,ll:[26.7889052,82.2001319],q:'Ayodhya Dham, Uttar Pradesh',d:'Book it on Friday, about ₹2,800 to ₹3,600 for a sedan. You arrive before the night fog. Cheaper: 14233 Saryu Express leaves Prayagraj Sangam at 6:50 pm and arrives at 11:50 pm.'},
+{n:'Hotel in Ayodhya',h:'Close to Ram Mandir',t:T(18),pin:1,fix:1,ll:[26.7889052,82.2001319],id:'ChIJiT_SkpkHmjkR_2Kt5liLYXA',d:'The map shows The Sawariya Palace, near the station and temples. Saanchi Villa is another option. Have dinner close by and sleep early.'}]},
+{t:'Ayodhya, then Delhi',s:'',lab:{},nomap:1,st:[
+{n:'Hanuman Garhi',h:'Go before the crowd',t:T(6,30),by:'walk',from:[26.7889052,82.2001319],ll:[26.795608,82.201895],id:'ChIJFWr525IHmjkRnR3jcg8FyWg',d:'By custom you visit Hanuman first. A steep flight of steps to the top. It shuts from 12:00 to 4:00.'},
+{n:'Ram Mandir',h:'Darshan from about 7:00',t:T(7,15),by:'walk',ll:[26.7955933,82.194407],id:'ChIJv_B5MM0HmjkR3Kk7siPoiVU',d:'Holiday Sunday, so allow 2 hours or more. Leave phones and bags at the hotel or in the lockers. Regular darshan starts at 7:00 and pauses from 11:30 to about 1:35.'},
+{n:'Breakfast',h:'Shree Annapurna Rasoi',t:T(9,45),by:'walk',ll:[26.7948805,82.2011681],id:'ChIJE-xNKwAHmjkRXdiSI7-OSzQ',d:'Dosas, parathas and tea.'},
+{n:'Kanak Bhawan',h:'Shuts at 12:00',t:T(10,30),by:'walk',opt:1,ll:[26.7980174,82.1992155],id:'ChIJwQzUx7kHmjkRFWocXybBkZQ',d:'A palace temple of Ram and Sita, a short walk from Hanuman Garhi.'},
+{n:'Hotel checkout',h:'12 noon, leave your bags there',t:T(12),by:'auto',local:1,fix:1,ll:[26.7889052,82.2001319],q:'Ayodhya Dham Junction railway station',d:'Rest, then have lunch nearby.'},
+{n:'Lunch',h:'Ekyam Satvic Kitchen',t:T(13),by:'auto',local:1,ll:[26.7929058,82.1996048],id:'ChIJ1ZI3Dk4HmjkREhzAkWHoFjU',d:'No onion, no garlic.'},
+{n:'Ram ki Paidi and the Saryu',h:'Stay for the evening aarti',t:T(16,15),by:'auto',local:1,ll:[26.8097577,82.2053665],id:'ChIJ94PpegAHmjkRe6JtcXlSgWc',d:'Ghats, small temples and the river. The winter aarti starts at about 6:00. Leave by 6:30 to catch the train.'},
+{n:'Ayodhya Dham station',h:'Collect bags on the way',t:T(19),by:'auto',local:1,fix:1,ll:[26.7878796,82.2005827],id:'ChIJT9AoKOwHmjkROjjuSK8Lnao',d:'Not Ayodhya Cantt, which is 7 km away.'},
+{n:'12225 to Delhi',pin:1,h:'Kaifiyat Express, 7:40 pm',t:T(19,40),fix:1,ll:[26.7878796,82.2005827],id:'ChIJT9AoKOwHmjkROjjuSK8Lnao',d:'Arrives at Old Delhi at 7:25 am on Monday. It stops here for only 2 minutes.'},
+{n:'If 12225 is full',q:'Ayodhya Cantt railway station',by:'auto',d:'Both leave from Ayodhya Cantt: 22425 Vande Bharat at 3:25 pm, arriving 11:40 pm at Anand Vihar, or 14205 at 5:25 pm, arriving 4:20 am at Old Delhi.'}]}];
 const SHOPS=[
 {n:'Vishwanath Toys Emporium',w:'Lacquered wooden toys and brass puja items, in Vishwanath Gali. Cash only.',h:'9:00–8:30, closed Sunday',ll:[25.3102587,83.0095122],id:'ChIJvT_6BXovjjkRks-s9Sk6SSw'},
 {n:'Vishwanath Market',w:'Small shops for bangles, dupattas and souvenirs.',h:'10:00–9:00',ll:[25.309934,83.0094257],id:'ChIJfbh5dx4ujjkRloNs_ZXOkIU'},
@@ -146,8 +150,8 @@ const GHATS=[
 {n:'Manikarnika',lane:1,w:'500 m, by the lanes',d:'The main cremation ghat. No photos. It is being rebuilt, so pass behind it through the lanes.',q:'Manikarnika Ghat, Varanasi'},
 {n:'Scindia',lane:1,w:'200 m, by the lanes',d:'The leaning, half-sunk Ratneshwar temple. Pita Maheshwar is about 200 m up the lanes: ask for Siddheshwari Devi Temple.',ll:[25.3121412,83.0156155],id:'ChIJk7Wy2yEujjkR4IXKkGIbFs4',f:'Sri Ratneshwar Mahadev temple, Varanasi, Uttar Pradesh, India (2016).jpg',c:'Sudhir Herle, CC BY-SA 4.0'}];
 const KEY='kashi-2026';
-let S={done:{'0-0':1,'0-1':1,'0-2':1},v:8,late:[0,0,0,0,0],list:[['Banarasi saree or dupatta',0],['Wooden toys',0],['Brass diya',0],['Rudraksha mala',0]]};
-try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.done&&Array.isArray(o.late)&&Array.isArray(o.list)){S=o;if(S.v===7||S.v===6){for(const k in S.done)if(/^[2-9]-/.test(k)||(/^1-/.test(k)&&+k.slice(2)>(S.v===6?6:13)))delete S.done[k];S.v=8;S.late=[0,S.late[1]||0,0,0,0]}else if(S.v!==8){S.v=8;S.done={'0-0':1,'0-1':1,'0-2':1};S.late=[0,0,0,0,0]}}}catch(e){}
+let S={done:{'0-0':1,'0-1':1,'0-2':1},v:9,late:[0,0,0,0,0],list:[['Banarasi saree or dupatta',0],['Wooden toys',0],['Brass diya',0],['Rudraksha mala',0]]};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.done&&Array.isArray(o.late)&&Array.isArray(o.list)){S=o;if(S.v>=6&&S.v<=8){for(const k in S.done)if(/^[2-9]-/.test(k)||(/^1-/.test(k)&&+k.slice(2)>(S.v===6?6:13)))delete S.done[k];S.v=9;S.late=[0,S.late[1]||0,0,0,0]}else if(S.v!==9){S.v=9;S.done={'0-0':1,'0-1':1,'0-2':1};S.late=[0,0,0,0,0]}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 // Claude blocks other sites' frames, so the live Google map needs your own hosting
 const HOSTED=/^http/.test(location.protocol)&&!window.claude&&!/claude/.test(location.hostname);
@@ -178,7 +182,7 @@ function embed(i){
   if(ALL&&w.length>1)return E+'saddr='+pt(w[0])+'&daddr='+w.slice(1).map(pt).join('+to:')+'&dirflg=w&output=embed';
   if(!s.ll&&!s.q){const p=st.slice(0,i).reverse().find(x=>x.ll);return p&&s.fix?E+'q='+pt(p)+'&z=17&output=embed':''}
   if(s.by==='boat')return E+'q='+pt(s)+'&z=16&output=embed';
-  const from=s.by==='walk'||s.local?st.slice(0,i).reverse().find(x=>x.ll):null; // rides start near home, by Assi
+  const from=s.from?{ll:s.from}:s.by==='walk'||s.local?st.slice(0,i).reverse().find(x=>x.ll):null; // rides start near home, by Assi
   return E+'saddr='+(from?pt(from):ASSI.join(','))+'&daddr='+encodeURIComponent(pt(s))+'&dirflg='+(s.by==='walk'?'w':'d')+'&output=embed';
 }
 function draw(){
