@@ -22,13 +22,13 @@ nav .wrap{display:grid;grid-template-columns:repeat(6,auto);padding:0 2px;font-s
 nav a{min-height:54px;display:grid;place-items:center;text-decoration:none;color:var(--soft);font-weight:600;border-bottom:4px solid transparent}
 nav a[aria-current]{color:var(--ink);font-weight:800;border-color:var(--red)}
 #next{padding-block:18px 14px}#nt{font-size:26px;font-weight:800;color:var(--redt);line-height:1.1}
-#nn{font-size:clamp(36px,10.5vw,52px);margin-top:4px}#nh{font-size:21px;margin-top:6px}
+#nn{font-size:clamp(36px,10.5vw,52px);margin-top:4px}#nh{font-size:21px;margin-top:6px}.how{list-style:decimal;margin:12px 0 2px;padding-left:1.35em;font-size:18px;line-height:1.4}.how li+li{margin-top:5px}.how li::marker{color:var(--redt);font-weight:800}
 #warn{background:var(--gold);color:#111;font-weight:600;border-radius:10px;padding:10px 14px;margin-top:12px}
 </style>
 <h1 class="sr">Kashi, Prayagraj and Ayodhya trip planner, 23–27 December</h1>
 <nav aria-label="Days"><div class="wrap" id="tabs"><a href="#day-2" aria-label="Thursday 24">Thu 24</a><a href="#day-3" aria-label="Friday 25, to Prayagraj">Fri 25</a><a href="#day-4" aria-label="Saturday 26, Sangam and Ayodhya">Sat 26</a><a href="#day-5" aria-label="Sunday 27, Ayodhya and Delhi">Sun 27</a><a href="#ghats">Ghats</a><a href="#shopping">Shop</a></div></nav>
 <main><section id="dayview">
-<div class="wrap" id="next"><p id="nt"></p><h2 id="nn"></h2><p id="nh"></p><p id="warn" hidden></p></div>
+<div class="wrap" id="next"><p id="nt"></p><h2 id="nn"></h2><p id="nh"></p><ol id="ngo" class="how" aria-label="How to get there" hidden></ol><p id="warn" hidden></p></div>
 <style>
 #mapbox iframe{display:block;width:100%;height:46vh;min-height:300px;border:0;background:var(--city)}#mapbox svg{display:block;width:100%;background:var(--city)}
 #seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-block:8px}#seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
@@ -65,11 +65,12 @@ input:checked::after{content:"";width:8px;height:14px;border:solid var(--bg);bor
 .tips{padding-left:20px;margin:8px 0 0}.tips li{margin-bottom:6px}
 </style>
 <style>
-#ghat{padding-block:18px 48px}#ghat h2{font-size:36px}#ghat ol{list-style:none;margin:12px 0 0;padding:0}
-#ghat li{position:relative;padding:0 0 28px 26px}#ghat li::before{content:"";position:absolute;left:7px;top:14px;bottom:-14px;border-left:4px solid var(--red)}#ghat li.lane::before{border-left-style:dotted}#ghat li:last-child::before{display:none}#ghat li::after{content:"";position:absolute;left:0;top:7px;width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid var(--bg)}#ghat h3+.walk{margin-bottom:8px}#ghat figure{margin:0 0 10px}#ghat img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:var(--city)}
+#ghat{padding-block:18px 48px}#ghat h2{font-size:36px}#ghat #glist{list-style:none;margin:12px 0 0;padding:0}
+#ghat #glist>li{position:relative;padding:0 0 28px 26px}#ghat #glist>li::before{content:"";position:absolute;left:7px;top:14px;bottom:-14px;border-left:4px solid var(--red)}#ghat #glist>li.lane::before{border-left-style:dotted}#ghat #glist>li:last-child::before{display:none}#ghat #glist>li::after{content:"";position:absolute;left:0;top:7px;width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid var(--bg)}#ghat h3+.walk{margin-bottom:8px}#ghat figure{margin:0 0 10px}#ghat img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:var(--city)}
 #ghat figcaption{font-size:13px;color:var(--soft);margin-top:4px}#ghat h3{font-size:26px;font-weight:800}#ghat .walk{color:var(--redt);font-weight:600}#ghat .btn{margin-top:10px}
+#ghat .how{list-style:decimal;margin:10px 0 12px;padding-left:1.35em}#ghat>p+p{margin-top:10px}
 </style>
-<section id="ghat" class="wrap" hidden><h2>Ghats, south to north</h2><p>One connected walk from Assi: about 2 km to Dashashwamedh, keeping the river on your right. Ignore Google’s walking route here, as it goes inland and is longer.</p><ol id="glist"></ol></section>
+<section id="ghat" class="wrap" hidden><h2>Ghats, south to north</h2><p>One connected walk from Assi: about 2 km to Dashashwamedh, keeping the river on your right. Ignore Google’s walking route here, as it goes inland and is longer. Each ghat’s name is usually painted on its wall.</p><p>Tired? From Kedar Ghat, walk up to the main road at Sonarpura and take an e-rickshaw to Godowlia.</p><ol id="glist"></ol></section>
 <section id="shop" class="wrap" hidden><h2>Godowlia shops</h2><p>Friday from 2:00, before the train</p>
 <div class="cols"><div id="shops"></div><div>
 <div class="panel"><h3>Your shopping list</h3><ul class="list" id="list"></ul><form id="add"><input id="item" maxlength="80" placeholder="Add something" aria-label="Add something to buy" autocomplete="off"><button class="btn main">Add</button></form></div>
@@ -82,6 +83,23 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // h = short hint for the big card, d = detail, fix = cannot move, opt = order in which to drop when late, by = how you arrive
 const DASH=[25.3069,83.0104],ASSI=[25.2882947,83.0066761],ASSIID='ChIJOQPsSewxjjkRdIKIbdJ7pBI';
 // t start, fix = cannot move, opt = order in which to drop when late, by = how you arrive
+// How to move from the previous stop, shown on the stop and in the Ghats tab
+const GO={
+tulsi:['Walk down to Assi and face the river','Turn left. The river stays on your right from here','Pass one long bend of steps to Tulsi Ghat'],
+chet:['Keep straight on along the river steps','Pass Janki, Anandamayi and Jain Ghats','Stop at the tall red fort wall'],
+harish:['Keep straight on, past Shivala and Hanuman Ghats','Stay on the upper steps, away from the pyres'],
+kedar1:['Straight on, just after Harishchandra','Stop at the red and white striped steps'],
+kedar:['Keep straight on, past Shivala and Hanuman Ghats','At Harishchandra, stay on the upper steps, away from the pyres','At the red and white steps, climb up to the temple'],
+pandey:['Go back down Kedar’s steps and turn left','Pass Chauki, Mansarovar and Raja Ghats','Look for the painted walls'],
+darb:['Keep straight on along the river steps','Pass Chausatthi and Rana Mahal Ghats','Stop at the sandstone palace with tall pillars'],
+dash:['Straight on, past Munshi and Ahilyabai Ghats','Stop at the wide steps with the aarti platforms'],
+man:['Straight on, past Rajendra Prasad Ghat','Stop at the palace with carved balconies'],
+man2:['Straight on, past Ahilyabai to Dashashwamedh','Cross it and pass Rajendra Prasad Ghat','Stop at the palace with carved balconies'],
+mani:['Leave the river and climb the lane beside Man Mandir','Turn right and ask for Kachauri Gali, then Manikarnika','Follow any police or building detours'],
+sci1:['Stay in the lanes behind Manikarnika','Ask for Scindia Ghat and walk down to the river'],
+sci:['Leave the river and climb the lane beside Man Mandir','Turn right and ask for Kachauri Gali, then Scindia Ghat','Pass behind Manikarnika, then walk down to the river'],
+pita:['Turn your back to the river and climb Scindia’s steps','Ask for Siddheshwari Devi Temple, about 200 m up'],
+boat:['Walk to Godowlia crossing','Go straight down Dashashwamedh Road to the river']};
 const DAYS=[
 {t:'Covered on Wednesday',s:'',lab:{0:'_Kaal Bhairav',1:'Vishalakshi'},st:[
 {n:'Kaal Bhairav',h:'Join the queue first',t:T(10,45),last:T(11,30),by:'auto',ll:[25.318382,83.0159423],id:'ChIJ_e6kWwAvjjkR-H7-i8Laqcc',d:'Covered on Wednesday.'},
@@ -90,16 +108,16 @@ const DAYS=[
 {t:'Temples, ghats, boat and Ganga Aarti',s:'',lab:{0:'Sankat Mochan',4:'Kedar',8:'_Scindia'},st:[
 {n:'Sankat Mochan',h:'About 1 km from Assi',t:T(9),by:'auto',ll:[25.2827795,83.0001741],id:'ChIJFekJmQsxjjkR0rn-P-nKYgw',d:'Tuesday and Saturday are its crowded days, so Thursday is easier. It closes at 12:00.'},
 {n:'Tulsi Manas and Durga Kund',h:'Go before 12:00',t:T(9,50),by:'walk',ll:[25.2871543,82.9997245],id:'ChIJH0T66uYxjjkRMrsQ_Jcc6ao',d:'Two temples side by side: white marble, then deep red.'},
-{n:'Assi and Tulsi Ghats',h:'Home stop, then turn left at the river',t:T(10,35),by:'walk',ll:[25.2903144,83.0063374],q:'Tulsi Ghat, Varanasi',d:'You pass home here, so freshen up first. At Assi face the river and turn left. Tulsi Ghat is 3 minutes along the steps, named for Tulsidas, who wrote the Ramcharitmanas.'},
-{n:'Chet Singh Ghat',h:'6 min along the river steps',t:T(11,5),by:'walk',river:1,opt:2,ll:[25.2944178,83.0072716],id:'ChIJ7cArc-8xjjkRZLGO7xpgfpw',d:'A red fortress-palace rising straight from the water, with wall art nearby. Harishchandra, a cremation ghat, comes next, so put cameras away.'},
-{n:'Gauri Kedareshwar',h:'8 min along the river steps',t:T(11,35),by:'walk',river:1,ll:[25.299604,83.0071217],id:'ChIJp8pXumYxjjkRDi_jr8Ufh-M',d:'The temple stands at the top of Kedar Ghat’s red and white steps.'},
-{n:'Pandey Ghat murals',h:'8 min along the river steps',t:T(12,10),by:'walk',river:1,ll:[25.303991,83.0078659],id:'ChIJQcNMuOMxjjkRyJpHwi9jl9Y',d:'The best-known wall art on this stretch, with more on the way. Walls get repainted, so it may look different.'},
-{n:'Darbhanga Ghat',h:'3 min along the river steps',t:T(12,30),by:'walk',river:1,ll:[25.3052264,83.0097015],id:'ChIJ9azghuExjjkRwvHzERc5alU',d:'The grandest sandstone palace on the river, and the best facade to photograph.'},
-{n:'Man Mandir Ghat',h:'4 min on, past Dashashwamedh',t:T(12,50),by:'walk',river:1,opt:1,ll:[25.30769,83.0108097],id:'ChIJscGV3-ExjjkRiTekCO0cwJ4',d:'Walk through Dashashwamedh and this is the next palace, with an old observatory and river views on the roof. Open until 4:30.'},
-{n:'Scindia Ghat',h:'Go by the lanes, not the river',t:T(13,30),by:'walk',opt:3,ll:[25.3121412,83.0156155],id:'ChIJk7Wy2yEujjkR4IXKkGIbFs4',d:'The leaning, half-sunk Ratneshwar temple. Manikarnika, the main cremation ghat, lies in between and is being rebuilt, so use the lanes behind it and take no photos there.'},
-{n:'Pita Maheshwar',h:'200 m up from Scindia Ghat',t:T(13,55),by:'walk',ll:[25.3128383,83.0138943],id:'ChIJzwW7obwvjjkRkcVpZG8Aysk',d:'Ask for Siddheshwari Devi Temple. Just past it, take the narrow lane on the left with a bell at the entrance. You see the Shivling through a hole in the ground.'},
+{n:'Assi and Tulsi Ghats',go:GO.tulsi,h:'Home stop, then turn left at the river',t:T(10,35),by:'walk',ll:[25.2903144,83.0063374],q:'Tulsi Ghat, Varanasi',d:'You pass home here, so freshen up first. At Assi face the river and turn left. Tulsi Ghat is 3 minutes along the steps, named for Tulsidas, who wrote the Ramcharitmanas.'},
+{n:'Chet Singh Ghat',go:GO.chet,h:'6 min along the river steps',t:T(11,5),by:'walk',river:1,opt:2,ll:[25.2944178,83.0072716],id:'ChIJ7cArc-8xjjkRZLGO7xpgfpw',d:'A red fortress-palace rising straight from the water, with wall art nearby. Harishchandra, a cremation ghat, comes next, so put cameras away.'},
+{n:'Gauri Kedareshwar',go:GO.kedar,h:'8 min along the river steps',t:T(11,35),by:'walk',river:1,ll:[25.299604,83.0071217],id:'ChIJp8pXumYxjjkRDi_jr8Ufh-M',d:'The temple stands at the top of Kedar Ghat’s red and white steps.'},
+{n:'Pandey Ghat murals',go:GO.pandey,h:'8 min along the river steps',t:T(12,10),by:'walk',river:1,ll:[25.303991,83.0078659],id:'ChIJQcNMuOMxjjkRyJpHwi9jl9Y',d:'The best-known wall art on this stretch, with more on the way. Walls get repainted, so it may look different.'},
+{n:'Darbhanga Ghat',go:GO.darb,h:'3 min along the river steps',t:T(12,30),by:'walk',river:1,ll:[25.3052264,83.0097015],id:'ChIJ9azghuExjjkRwvHzERc5alU',d:'The grandest sandstone palace on the river, and the best facade to photograph.'},
+{n:'Man Mandir Ghat',go:GO.man2,h:'4 min on, past Dashashwamedh',t:T(12,50),by:'walk',river:1,opt:1,ll:[25.30769,83.0108097],id:'ChIJscGV3-ExjjkRiTekCO0cwJ4',d:'Walk through Dashashwamedh and this is the next palace, with an old observatory and river views on the roof. Open until 4:30.'},
+{n:'Scindia Ghat',go:GO.sci,h:'Go by the lanes, not the river',t:T(13,30),by:'walk',opt:3,ll:[25.3121412,83.0156155],id:'ChIJk7Wy2yEujjkR4IXKkGIbFs4',d:'The leaning, half-sunk Ratneshwar temple. Manikarnika, the main cremation ghat, lies in between and is being rebuilt, so use the lanes behind it and take no photos there.'},
+{n:'Pita Maheshwar',go:GO.pita,h:'200 m up from Scindia Ghat',t:T(13,55),by:'walk',ll:[25.3128383,83.0138943],id:'ChIJzwW7obwvjjkRkcVpZG8Aysk',d:'Ask for Siddheshwari Devi Temple. Just past it, take the narrow lane on the left with a bell at the entrance. You see the Shivling through a hole in the ground.'},
 {n:'Lunch at Prasadam',h:'Sit, eat, rest',t:T(14,25),by:'walk',ll:[25.3112493,83.008893],id:'ChIJ9f-cHyovjjkR0nhnqWp01Do',d:'Vegetarian, 10 minutes through the lanes. This is your main break, with over an hour to sit. Have a snack at Assi in the morning, as lunch is late.'},
-{n:'Golden hour boat',h:'One hour. Agree the price first',t:T(16),by:'walk',fix:1,ll:DASH,q:'Dashashwamedh Ghat, Varanasi',d:'Ask for a round trip south to Kedar Ghat and back, to see the palaces you walked past from the water. The sun sets behind the ghats a little after 5:00. Be back by 5:00 for your seat. Shared boats cost less than private ones.'},
+{n:'Golden hour boat',go:GO.boat,h:'One hour. Agree the price first',t:T(16),by:'walk',fix:1,ll:DASH,q:'Dashashwamedh Ghat, Varanasi',d:'Ask for a round trip south to Kedar Ghat and back, to see the palaces you walked past from the water. The sun sets behind the ghats a little after 5:00. Be back by 5:00 for your seat. Shared boats cost less than private ones.'},
 {n:'Aarti seat, Dashashwamedh',h:'Go straight from the boat',t:T(17),by:'walk',fix:1,ll:DASH,q:'Dashashwamedh Ghat, Varanasi',d:'Take the raised central steps facing the platforms. If they are full, move to Rajendra Prasad Ghat next door.'},
 {n:'Ganga Aarti',h:'Stay seated until it clears',t:T(18),fix:1,d:'About 45 minutes. Stay seated afterwards until the crowd thins.'},
 {n:'Dinner at Kashi Chat Bhandar',h:'Tamatar chaat, chura matar',t:T(19,10),by:'walk',ll:[25.3094396,83.006066],id:'ChIJzVJsDh0ujjkRNgOkrotno6g',d:'Open until 10:30. Take an auto home by 8:15 and start packing, as you check out at noon on Friday.'}]},
@@ -139,16 +157,16 @@ const SHOPS=[
 {n:'Kashi Chat Bhandar',w:'Tamatar chaat and chura matar. It opens at 3:00, and is Thursday’s dinner stop too.',h:'3:00–10:30 pm',ll:[25.3094396,83.006066],id:'ChIJzVJsDh0ujjkRNgOkrotno6g'}];
 const GHATS=[
 {n:'Assi',w:'Start here',d:'Wide, open riverfront with chai stalls. The walk north begins here.',ll:ASSI,id:ASSIID,f:'Assi Ghat Varanasi.jpg',c:'Vijendra319, CC BY-SA 4.0'},
-{n:'Tulsi',w:'200 m, 3 min along the steps',d:'Named for Tulsidas, who wrote the Ramcharitmanas.',q:'Tulsi Ghat, Varanasi',f:'Varanasi 50 - Tulsi ghat (37139578114).jpg',c:'juggadery, CC BY-SA 2.0'},
-{n:'Chet Singh',w:'450 m, 6 min along the steps',d:'A red fortress-palace rising straight from the river, with wall art nearby.',ll:[25.2944178,83.0072716],id:'ChIJ7cArc-8xjjkRZLGO7xpgfpw',f:'Chet Singh Ghat, Varanasi, India - October 2014.jpg',c:'Rickard Törnblad, CC BY-SA 4.0'},
-{n:'Harishchandra',w:'450 m, 6 min along the steps',d:'A cremation ghat. Walk past quietly and take no photos.',q:'Harishchandra Ghat, Varanasi'},
-{n:'Kedar',w:'100 m, 2 min along the steps',d:'Red and white striped steps, with Gauri Kedareshwar temple at the top.',ll:[25.299604,83.0071217],id:'ChIJp8pXumYxjjkRDi_jr8Ufh-M',f:'Kedar Ghat in Varanasi.jpg',c:'Patrick Barry, CC BY-SA 2.0'},
-{n:'Pandey',w:'600 m, 8 min along the steps',d:'The murals, including a giant bearded face. Walls get repainted, so look around.',ll:[25.303991,83.0078659],id:'ChIJQcNMuOMxjjkRyJpHwi9jl9Y',f:'Babua Pandey Ghat.jpg',c:'Aliva Sahoo, CC BY-SA 3.0'},
-{n:'Darbhanga',w:'250 m, 3 min along the steps',d:'A sandstone palace with tall pillars. The best facade to photograph.',ll:[25.3052264,83.0097015],id:'ChIJ9azghuExjjkRwvHzERc5alU',f:'Darbhanga Palace at Darbhanga Ghat Varanasi India.jpg',c:'McKay Savage, CC BY 2.0'},
-{n:'Dashashwamedh',w:'150 m, 2 min along the steps',d:'The main Ganga Aarti, and where today’s boat leaves from.',ll:DASH,q:'Dashashwamedh Ghat, Varanasi',f:'Ganga Aarti at Dashashwamedh Ghat, Varanasi.jpg',c:'Chetanbtc, CC BY-SA 4.0'},
-{n:'Man Mandir',w:'150 m, 2 min along the steps',d:'An old palace with an observatory and river views on the roof. Open 9:00 to 4:30.',ll:[25.30769,83.0108097],id:'ChIJscGV3-ExjjkRiTekCO0cwJ4',f:'Man Mandir Ghat, Varanasi.JPG',c:'Vrinda, CC BY-SA 3.0'},
-{n:'Manikarnika',lane:1,w:'500 m, by the lanes',d:'The main cremation ghat. No photos. It is being rebuilt, so pass behind it through the lanes.',q:'Manikarnika Ghat, Varanasi'},
-{n:'Scindia',lane:1,w:'200 m, by the lanes',d:'The leaning, half-sunk Ratneshwar temple. Pita Maheshwar is about 200 m up the lanes: ask for Siddheshwari Devi Temple.',ll:[25.3121412,83.0156155],id:'ChIJk7Wy2yEujjkR4IXKkGIbFs4',f:'Sri Ratneshwar Mahadev temple, Varanasi, Uttar Pradesh, India (2016).jpg',c:'Sudhir Herle, CC BY-SA 4.0'}];
+{n:'Tulsi',go:GO.tulsi,w:'200 m, 3 min along the steps',d:'Named for Tulsidas, who wrote the Ramcharitmanas.',q:'Tulsi Ghat, Varanasi',f:'Varanasi 50 - Tulsi ghat (37139578114).jpg',c:'juggadery, CC BY-SA 2.0'},
+{n:'Chet Singh',go:GO.chet,w:'450 m, 6 min along the steps',d:'A red fortress-palace rising straight from the river, with wall art nearby.',ll:[25.2944178,83.0072716],id:'ChIJ7cArc-8xjjkRZLGO7xpgfpw',f:'Chet Singh Ghat, Varanasi, India - October 2014.jpg',c:'Rickard Törnblad, CC BY-SA 4.0'},
+{n:'Harishchandra',go:GO.harish,w:'450 m, 6 min along the steps',d:'A cremation ghat. Walk past quietly and take no photos.',q:'Harishchandra Ghat, Varanasi'},
+{n:'Kedar',go:GO.kedar1,w:'100 m, 2 min along the steps',d:'Red and white striped steps, with Gauri Kedareshwar temple at the top.',ll:[25.299604,83.0071217],id:'ChIJp8pXumYxjjkRDi_jr8Ufh-M',f:'Kedar Ghat in Varanasi.jpg',c:'Patrick Barry, CC BY-SA 2.0'},
+{n:'Pandey',go:GO.pandey,w:'600 m, 8 min along the steps',d:'The murals, including a giant bearded face. Walls get repainted, so look around.',ll:[25.303991,83.0078659],id:'ChIJQcNMuOMxjjkRyJpHwi9jl9Y',f:'Babua Pandey Ghat.jpg',c:'Aliva Sahoo, CC BY-SA 3.0'},
+{n:'Darbhanga',go:GO.darb,w:'250 m, 3 min along the steps',d:'A sandstone palace with tall pillars. The best facade to photograph.',ll:[25.3052264,83.0097015],id:'ChIJ9azghuExjjkRwvHzERc5alU',f:'Darbhanga Palace at Darbhanga Ghat Varanasi India.jpg',c:'McKay Savage, CC BY 2.0'},
+{n:'Dashashwamedh',go:GO.dash,w:'150 m, 2 min along the steps',d:'The main Ganga Aarti, and where today’s boat leaves from.',ll:DASH,q:'Dashashwamedh Ghat, Varanasi',f:'Ganga Aarti at Dashashwamedh Ghat, Varanasi.jpg',c:'Chetanbtc, CC BY-SA 4.0'},
+{n:'Man Mandir',go:GO.man,w:'150 m, 2 min along the steps',d:'An old palace with an observatory and river views on the roof. Open 9:00 to 4:30.',ll:[25.30769,83.0108097],id:'ChIJscGV3-ExjjkRiTekCO0cwJ4',f:'Man Mandir Ghat, Varanasi.JPG',c:'Vrinda, CC BY-SA 3.0'},
+{n:'Manikarnika',go:GO.mani,lane:1,w:'500 m, by the lanes',d:'The main cremation ghat. No photos. It is being rebuilt, so pass behind it through the lanes.',q:'Manikarnika Ghat, Varanasi'},
+{n:'Scindia',go:GO.sci1,lane:1,w:'200 m, by the lanes',d:'The leaning, half-sunk Ratneshwar temple. Pita Maheshwar is about 200 m up the lanes: ask for Siddheshwari Devi Temple.',ll:[25.3121412,83.0156155],id:'ChIJk7Wy2yEujjkR4IXKkGIbFs4',f:'Sri Ratneshwar Mahadev temple, Varanasi, Uttar Pradesh, India (2016).jpg',c:'Sudhir Herle, CC BY-SA 4.0'}];
 const KEY='kashi-2026';
 let S={done:{'0-0':1,'0-1':1,'0-2':1},v:9,late:[0,0,0,0,0],list:[['Banarasi saree or dupatta',0],['Wooden toys',0],['Brass diya',0],['Rudraksha mala',0]]};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.done&&Array.isArray(o.late)&&Array.isArray(o.list)){S=o;if(S.v>=6&&S.v<=8){for(const k in S.done)if(/^[2-9]-/.test(k)||(/^1-/.test(k)&&+k.slice(2)>(S.v===6?6:13)))delete S.done[k];S.v=9;S.late=[0,S.late[1]||0,0,0,0]}else if(S.v!==9){S.v=9;S.done={'0-0':1,'0-1':1,'0-2':1};S.late=[0,0,0,0,0]}}}catch(e){}
@@ -185,9 +203,10 @@ function embed(i){
   const from=s.from?{ll:s.from}:s.by==='walk'||s.local?st.slice(0,i).reverse().find(x=>x.ll):null; // rides start near home, by Assi
   return E+'saddr='+(from?pt(from):ASSI.join(','))+'&daddr='+encodeURIComponent(pt(s))+'&dirflg='+(s.by==='walk'?'w':'d')+'&output=embed';
 }
+const how=g=>(g||[]).map(t=>`<li>${esc(t)}</li>`).join('');
 function draw(){
   const day=DAYS[D],P=plan(),st=day.st;let n=st.findIndex((s,i)=>s.t&&!S.done[D+'-'+i]&&!P.r[i].drop);const s=st[n];
-  $('nt').textContent=s?clock(P.r[n].t):'';$('nn').textContent=s?s.n:'All done';$('nh').textContent=s?s.h||'':'See you at the next one.';
+  $('nt').textContent=s?clock(P.r[n].t):'';$('nn').textContent=s?s.n:'All done';$('nh').textContent=s?s.h||'':'See you at the next one.';$('ngo').hidden=!s?.go;$('ngo').innerHTML=how(s?.go);
   let w='';st.forEach((x,i)=>{if(x.last&&!S.done[D+'-'+i]&&P.r[i].t>x.last)w=x.n+' may close for midday. Go now, or save it for the evening. '});
   if(P.cut?.length)w+='Skip '+P.cut.join(' and ')+'. ';if(P.late&&st[P.f])w+=P.late+' min late for '+st[P.f].n+'.';
   $('warn').textContent=w;$('warn').hidden=!w;
@@ -197,7 +216,7 @@ function draw(){
   if(src&&$('gmap').dataset.s!==src){$('gmap').dataset.s=src;$('gmap').src=src}
   $('seg').hidden=!HOSTED||!s?.ll||s.river||s.pin||walk(n).length<3;$('cap').hidden=HOSTED&&!s?.river;$('cap').textContent=s?.river?'Stay on the river steps, river on your right. Google’s walking route goes inland.':'Tap Directions for the street route in Google Maps.';$('go').textContent=s?.river||s?.pin?'Show on map':'Directions';$('mnext').setAttribute('aria-pressed',!ALL);$('mall').setAttribute('aria-pressed',ALL);
   $('stops').innerHTML=st.map((x,i)=>{const k=D+'-'+i,r=P.r[i],l=link(x);
-    return `<li class="stop${S.done[k]?' done':''}${r.drop?' drop':''}${i===n?' now':''}" id="s${i}"><input type="checkbox" id="c${k}" data-k="${k}" aria-label="Done: ${esc(x.n)}"${S.done[k]?' checked':''}><details data-k="${k}"${open.has(k)?' open':''}><summary><time>${x.t?clock(r.t).slice(0,-3):'Or'}</time><span>${esc(x.n)}${r.drop?'<small>Skip to catch up</small>':''}</span><i></i></summary><div class="more"><p>${esc(x.d)}</p><div class="row">${l?`<a class="btn" target="_blank" rel="noopener" href="${esc(l)}">${x.river?'Show on map':'Directions'}</a>`:''}${x.shop?'<a class="btn" href="#shopping">Shops</a>':''}</div></div></details></li>`}).join('');
+    return `<li class="stop${S.done[k]?' done':''}${r.drop?' drop':''}${i===n?' now':''}" id="s${i}"><input type="checkbox" id="c${k}" data-k="${k}" aria-label="Done: ${esc(x.n)}"${S.done[k]?' checked':''}><details data-k="${k}"${open.has(k)?' open':''}><summary><time>${x.t?clock(r.t).slice(0,-3):'Or'}</time><span>${esc(x.n)}${r.drop?'<small>Skip to catch up</small>':''}</span><i></i></summary><div class="more">${x.go&&i!==n?`<ol class="how">${how(x.go)}</ol>`:''}<p>${esc(x.d)}</p><div class="row">${l?`<a class="btn" target="_blank" rel="noopener" href="${esc(l)}">${x.river?'Show on map':'Directions'}</a>`:''}${x.shop?'<a class="btn" href="#shopping">Shops</a>':''}</div></div></details></li>`}).join('');
   map(P);
 }
 const BANK=[[25.255,83.02],[25.272,83.0135],[25.281,83.0105],[25.2885,83.0074],[25.2944,83.0081],[25.2996,83.0085],[25.3052,83.0106],[25.3088,83.0131],[25.3124,83.0163],[25.3155,83.0207],[25.32,83.029],[25.3265,83.0393],[25.337,83.052],[25.35,83.066]];
@@ -231,7 +250,7 @@ function route(){
 const mark=(k,on)=>{on?S.done[k]=1:delete S.done[k];save();draw()};
 $('shops').innerHTML=SHOPS.map(s=>`<div class="shop"><h3>${esc(s.n)}</h3><p>${esc(s.w)}</p><div class="row"><span>${s.h}</span><a class="btn" target="_blank" rel="noopener" href="${esc(place(s))}">Map</a></div></div>`).join('');
 // Photos load only on your own hosting, as Claude blocks images from other sites
-$('glist').innerHTML=GHATS.map((g,i)=>{const u='https://commons.wikimedia.org/wiki/';return `<li class="${GHATS[i+1]?.lane?'lane':''}"><h3>${esc(g.n)}</h3><p class="walk">${esc(g.w)}</p>${HOSTED&&g.f?`<figure><img loading="lazy" alt="${esc(g.n)} Ghat" src="${esc(u+'Special:FilePath/'+encodeURIComponent(g.f)+'?width=800')}"><figcaption>Photo: <a target="_blank" rel="noopener" href="${esc(u+'File:'+encodeURIComponent(g.f))}">${esc(g.c)}</a>, cropped</figcaption></figure>`:''}<p>${esc(g.d)}</p><a class="btn" target="_blank" rel="noopener" href="${esc(g.lane?dir({...g,by:'walk'}):place(g))}">${g.lane?'Walk there':'Show on map'}</a></li>`}).join('');
+$('glist').innerHTML=GHATS.map((g,i)=>{const u='https://commons.wikimedia.org/wiki/';return `<li class="${GHATS[i+1]?.lane?'lane':''}"><h3>${esc(g.n)}</h3><p class="walk">${esc(g.w)}</p>${g.go?`<ol class="how">${how(g.go)}</ol>`:''}${HOSTED&&g.f?`<figure><img loading="lazy" alt="${esc(g.n)} Ghat" src="${esc(u+'Special:FilePath/'+encodeURIComponent(g.f)+'?width=800')}"><figcaption>Photo: <a target="_blank" rel="noopener" href="${esc(u+'File:'+encodeURIComponent(g.f))}">${esc(g.c)}</a>, cropped</figcaption></figure>`:''}<p>${esc(g.d)}</p><a class="btn" target="_blank" rel="noopener" href="${esc(g.lane?dir({...g,by:'walk'}):place(g))}">${g.lane?'Walk there':'Show on map'}</a></li>`}).join('');
 document.querySelectorAll('#glist img').forEach(i=>i.addEventListener('error',()=>i.closest('figure').remove()));
 $('ok').onclick=()=>{mark($('ok').dataset.k,true);scrollTo(0,0)};
 $('stops').addEventListener('change',e=>{const k=e.target.dataset.k;if(k){mark(k,e.target.checked);$('c'+k)?.focus({preventScroll:true})}});
