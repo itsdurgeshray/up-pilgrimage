@@ -105,13 +105,13 @@ const DAYS=[
 {n:'Dinner at Kashi Chat Bhandar',h:'Tamatar chaat, chura matar',t:T(19,10),by:'walk',ll:[25.3094396,83.006066],id:'ChIJzVJsDh0ujjkRNgOkrotno6g',d:'Open until 10:30. Take an auto home by 8:15 and sleep early, as Friday starts at 5:15.'}]},
 {t:'Ayodhya day trip',s:'',lab:{},nomap:1,st:[
 {n:'Leave for the station',h:'Auto from Assi crossing',t:T(5,15),by:'auto',fix:1,ll:[25.3268,82.9867],q:'Varanasi Junction railway station',d:'Fix the auto tonight. Carry photo ID, water and a light bag; big luggage stays at the homestay.'},
-{n:'14225 to Ayodhya',h:'Varanasi Junction to Ayodhya Dham',t:T(6,20),fix:1,ll:[26.7878796,82.2005827],d:'Leaves 6:20, arrives 9:20. One timetable lists it as unreserved, so check IRCTC today; if so, buy at the counter and come early for a seat. Fallback: 22489 Vande Bharat at 9:10, arriving 11:34, then return on 14226 at 6:41 pm.'},
+{n:'14225 to Ayodhya',pin:1,h:'Varanasi Junction to Ayodhya Dham',t:T(6,20),fix:1,ll:[26.7878796,82.2005827],d:'Leaves 6:20, arrives 9:20. One timetable lists it as unreserved, so check IRCTC today; if so, buy at the counter and come early for a seat. Fallback: 22489 Vande Bharat at 9:10, arriving 11:34, then return on 14226 at 6:41 pm.'},
 {n:'Ram Mandir',h:'Be in line by 10:00',t:T(9,45),last:T(11),by:'auto',local:1,ll:[26.7955933,82.194407],id:'ChIJv_B5MM0HmjkR3Kk7siPoiVU',d:'Go here first. Darshan stops at about 12:00, and sources differ on whether it restarts at 1:00 or 2:00. Leave phones and bags in the lockers.'},
 {n:'Hanuman Garhi',h:'Shuts 12:00 to 4:00',t:T(11,30),by:'walk',opt:1,ll:[26.795608,82.201895],id:'ChIJFWr525IHmjkRnR3jcg8FyWg',d:'A steep flight of steps to the top. If the Ram Mandir queue runs long, see it from below and go on to lunch.'},
 {n:'Lunch near Hanuman Garhi',h:'Shree Annapurna Rasoi',t:T(12,15),by:'walk',ll:[26.7948805,82.2011681],id:'ChIJE-xNKwAHmjkRXdiSI7-OSzQ',d:'Vegetarian thalis and dosas, a short walk from the temple.'},
 {n:'Ram ki Paidi',h:'Ghats on the Saryu',t:T(13,30),by:'auto',local:1,opt:2,ll:[26.8097577,82.2053665],id:'ChIJ94PpegAHmjkRe6JtcXlSgWc',d:'Take an e-rickshaw. If you missed Ram Mandir in the morning, go back there now instead.'},
 {n:'Ayodhya Dham station',h:'Be there 30 minutes early',t:T(15,15),by:'auto',local:1,fix:1,ll:[26.7878796,82.2005827],id:'ChIJT9AoKOwHmjkROjjuSK8Lnao',d:'22490 Vande Bharat leaves at 3:48 and stops for only 2 minutes. Check its running status from noon.'},
-{n:'Back in Varanasi',h:'About 6:25, then auto to Assi',t:T(18,25),fix:1,ll:[25.3268,82.9867],d:'Dinner near Assi. If the Vande Bharat is missed or late, 14226 leaves Ayodhya at 6:41 pm and arrives at 10:20.'}]},
+{n:'Back in Varanasi',pin:1,h:'About 6:25, then auto to Assi',t:T(18,25),fix:1,ll:[25.3268,82.9867],d:'Dinner near Assi. If the Vande Bharat is missed or late, 14226 leaves Ayodhya at 6:41 pm and arrives at 10:20.'}]},
 {t:'Sarnath and shopping',s:'',lab:{1:'Sarnath',4:'Godowlia',5:'Assi'},st:[
 {n:'Sarnath Museum',h:'Open today, 10:00 to 5:00',t:T(11),by:'auto',ll:[25.3762,83.0227],q:'Sarnath Archaeological Museum',d:'Sleep in and leave at 10:00. The museum holds the Ashoka Lion Capital.'},
 {n:'Dhamek Stupa',h:'Stupa and monastery ruins',t:T(12),by:'walk',ll:[25.3808943,83.0245648],id:'ChIJh3oawcIujjkRZH2OR83QYkQ',d:'The Buddha gave his first teaching here.'},
@@ -120,9 +120,9 @@ const DAYS=[
 {n:'Shopping at Godowlia',shop:1,h:'Laxmi, then Vishwanath Gali',t:T(15,30),by:'auto',local:1,ll:[25.3090721,83.0085044],id:'ChIJLRH48owvjjkRQlUQPqKvYVk',d:'Sarees at Laxmi Saree Ghar, then toys and brass in Vishwanath Gali.'},
 {n:'Assi aarti',h:'Smaller aarti, next to home',t:T(18,15),by:'auto',local:1,fix:1,ll:ASSI,id:ASSIID,d:'An easy last evening. Have dinner near Assi and pack.'}]},
 {t:'Train to Delhi',s:'',lab:{},nomap:1,st:[
-{n:'Breakfast and a last walk',h:'Assi Ghat',t:T(8,30),fix:1,ll:ASSI,id:ASSIID,d:'Back by 11:00 to pack.'},
-{n:'Check out',h:'12 noon, with all your luggage',t:T(12),fix:1,ll:ASSI,d:'Confirm the extra nights and the noon checkout with your host today.'},
-{n:'Early lunch near Assi',h:'Keep your bags with you',t:T(12,15),fix:1,ll:ASSI,d:'Pick up water and snacks for the train too.'},
+{n:'Breakfast and a last walk',pin:1,h:'Assi Ghat',t:T(8,30),fix:1,ll:ASSI,id:ASSIID,d:'Back by 11:00 to pack.'},
+{n:'Check out',pin:1,h:'12 noon, with all your luggage',t:T(12),fix:1,ll:ASSI,d:'Confirm the extra nights and the noon checkout with your host today.'},
+{n:'Early lunch near Assi',pin:1,h:'Keep your bags with you',t:T(12,15),fix:1,ll:ASSI,d:'Pick up water and snacks for the train too.'},
 {n:'Leave for the station',h:'Auto or cab from Assi crossing',t:T(13,15),by:'auto',fix:1,ll:[25.3268,82.9867],q:'Varanasi Junction railway station',d:'Allow an hour or more for city traffic.'},
 {n:'22435 to New Delhi',h:'Vande Bharat, Varanasi Junction',t:T(15),fix:1,d:'Leaves at 3:00 pm and is due at New Delhi at 11:00 pm. Book this today, as it is a holiday Sunday.'},
 {n:'If 22435 is full',d:'22415 Vande Bharat leaves at 6:00 am and arrives at 2:05 pm. 27421 Vande Bharat Sleeper leaves at 8:50 pm and arrives at 6:10 am. 12559 Shiv Ganga leaves Banaras station, not the Junction, at 10:15 pm.',q:'Varanasi Junction railway station',by:'auto'}]}];
@@ -157,7 +157,7 @@ const G='https://www.google.com/maps/',pt=p=>p.ll?p.ll.join(','):p.q;
 const place=p=>G+'search/?api=1&query='+encodeURIComponent(p.q||pt(p))+(p.id?'&query_place_id='+p.id:'');
 // No origin, so Google Maps starts from where you are
 const dir=p=>G+'dir/?api=1&destination='+encodeURIComponent(p.q||pt(p))+(p.id?'&destination_place_id='+p.id:'')+'&travelmode='+(p.by==='walk'?'walking':'driving');
-const link=s=>s.ll||s.q?(s.by==='boat'||s.river?place(s):dir(s)):'';
+const link=s=>s.ll||s.q?(s.by==='boat'||s.river||s.pin?place(s):dir(s)):'';
 function plan(){
   const st=DAYS[D].st,r=st.map(s=>({t:s.t}));let late=S.late[D],a=st.findIndex((s,i)=>!S.done[D+'-'+i]);
   if(!late||a<0)return{r,late:0};
@@ -174,7 +174,7 @@ function embed(i){
   const st=DAYS[D].st,s=st[i],E='https://maps.google.com/maps?';if(!s)return'';
   const w=s.ll?walk(i):[];
   // Google walks these through inland lanes; the river steps are shorter, so show only the ghat
-  if(s.river)return E+'q='+pt(s)+'&z=17&output=embed';
+  if(s.river||s.pin)return E+'q='+pt(s)+'&z=17&output=embed';
   if(ALL&&w.length>1)return E+'saddr='+pt(w[0])+'&daddr='+w.slice(1).map(pt).join('+to:')+'&dirflg=w&output=embed';
   if(!s.ll&&!s.q){const p=st.slice(0,i).reverse().find(x=>x.ll);return p&&s.fix?E+'q='+pt(p)+'&z=17&output=embed':''}
   if(s.by==='boat')return E+'q='+pt(s)+'&z=16&output=embed';
@@ -191,7 +191,7 @@ function draw(){
   const u=s?link(s):'';$('bar').hidden=!s;$('go').hidden=!u;if(u)$('go').href=u;$('barin').className='wrap'+(u?'':' one');$('ok').dataset.k=D+'-'+n;
   const src=HOSTED?embed(n):'';$('mapbox').hidden=HOSTED?!src:DAYS[D].nomap;$('gmap').hidden=!src;$('map').style.display=HOSTED?'none':'';$('map').removeAttribute('hidden');
   if(src&&$('gmap').dataset.s!==src){$('gmap').dataset.s=src;$('gmap').src=src}
-  $('seg').hidden=!HOSTED||!s?.ll||s.river||walk(n).length<3;$('cap').hidden=HOSTED&&!s?.river;$('cap').textContent=s?.river?'Stay on the river steps, river on your right. Google’s walking route goes inland.':'Tap Directions for the street route in Google Maps.';$('go').textContent=s?.river?'Show on map':'Directions';$('mnext').setAttribute('aria-pressed',!ALL);$('mall').setAttribute('aria-pressed',ALL);
+  $('seg').hidden=!HOSTED||!s?.ll||s.river||s.pin||walk(n).length<3;$('cap').hidden=HOSTED&&!s?.river;$('cap').textContent=s?.river?'Stay on the river steps, river on your right. Google’s walking route goes inland.':'Tap Directions for the street route in Google Maps.';$('go').textContent=s?.river||s?.pin?'Show on map':'Directions';$('mnext').setAttribute('aria-pressed',!ALL);$('mall').setAttribute('aria-pressed',ALL);
   $('stops').innerHTML=st.map((x,i)=>{const k=D+'-'+i,r=P.r[i],l=link(x);
     return `<li class="stop${S.done[k]?' done':''}${r.drop?' drop':''}${i===n?' now':''}" id="s${i}"><input type="checkbox" id="c${k}" data-k="${k}" aria-label="Done: ${esc(x.n)}"${S.done[k]?' checked':''}><details data-k="${k}"${open.has(k)?' open':''}><summary><time>${x.t?clock(r.t).slice(0,-3):'Or'}</time><span>${esc(x.n)}${r.drop?'<small>Skip to catch up</small>':''}</span><i></i></summary><div class="more"><p>${esc(x.d)}</p><div class="row">${l?`<a class="btn" target="_blank" rel="noopener" href="${esc(l)}">${x.river?'Show on map':'Directions'}</a>`:''}${x.shop?'<a class="btn" href="#shopping">Shops</a>':''}</div></div></details></li>`}).join('');
   map(P);
